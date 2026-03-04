@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Jawad Ahmad Khan — RF & Antenna Engineer</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:        #050b18;
+      --surface:   #0a1628;
+      --card:      #0d1f3c;
+      --border:    #1a3a6a;
+      --accent:    #00d4ff;
+      --accent2:   #7c3aed;
+      --accent3:   #06b6d4;
+      --text:      #e2e8f0;
+      --muted:     #94a3b8;
+      --heading:   #f8fafc;
+      --glow:      0 0 20px rgba(0,212,255,0.35);
+      --glow2:     0 0 30px rgba(124,58,237,0.3);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.7;
+    }
+
+    /* ===== CANVAS BACKGROUND ===== */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 3px; }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 16px 0;
+      background: rgba(5, 11, 24, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(0,212,255,0.08);
+      transition: background 0.3s;
+    }
+    nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--heading); }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.875rem;
+      letter-spacing: 0.4px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ===== HERO ===== */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.75rem;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity:1; transform:scale(1); }
+      50% { opacity:0.4; transform:scale(1.5); }
+    }
+    .hero-name {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 800;
+      color: var(--heading);
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      margin-bottom: 12px;
+    }
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title {
+      font-size: 1.1rem;
+      color: var(--accent3);
+      margin-bottom: 20px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 480px;
+      margin-bottom: 36px;
+      line-height: 1.8;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      border: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff;
+      box-shadow: var(--glow);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(0,212,255,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(0,212,255,0.06);
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO VISUAL ===== */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .avatar-ring {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+    .avatar-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        var(--accent), var(--accent2), var(--accent3), var(--accent)
+      );
+      animation: spin 6s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-inner {
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .avatar-monogram {
+      font-size: 6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -4px;
+      user-select: none;
+    }
+    .orbit-dot {
+      position: absolute;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent2);
+      box-shadow: 0 0 12px var(--accent2);
+      animation: orbit 8s linear infinite;
+      top: 0; left: 50%;
+      transform-origin: 0 160px;
+    }
+    .orbit-dot:nth-child(2) {
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      animation-delay: -2.5s;
+      animation-duration: 10s;
+    }
+    .orbit-dot:nth-child(3) {
+      background: var(--accent3);
+      box-shadow: 0 0 12px var(--accent3);
+      animation-delay: -5s;
+      animation-duration: 7s;
+      width: 10px; height: 10px;
+    }
+    @keyframes orbit {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== SECTION COMMON ===== */
+    section {
+      padding: 90px 0;
+      position: relative;
+      z-index: 1;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 800;
+      color: var(--heading);
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    .section-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 52px;
+      font-size: 0.95rem;
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+      margin-bottom: 16px;
+    }
+
+    /* ===== STATS ROW ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 80px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .stat-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+      transform: translateY(-4px);
+    }
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    /* ===== ABOUT ===== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 16px;
+      font-size: 0.97rem;
+      line-height: 1.85;
+    }
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.875rem;
+      transition: border-color 0.2s;
+    }
+    .info-list li:hover { border-color: var(--accent); }
+    .info-list .icon {
+      font-size: 1.1rem;
+      min-width: 22px;
+    }
+    .info-list strong { color: var(--heading); display: block; font-size: 0.8rem; }
+    .info-list span { color: var(--muted); }
+
+    /* ===== SKILLS ===== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .skill-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 24px;
+      transition: all 0.3s;
+    }
+    .skill-card:hover {
+      border-color: var(--accent2);
+      box-shadow: var(--glow2);
+      transform: translateY(-3px);
+    }
+    .skill-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+    .skill-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+    .skill-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .tag {
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.18);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== EDUCATION ===== */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px; top: 8px; bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .tl-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-dot {
+      position: absolute;
+      left: -26px;
+      top: 10px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      transition: all 0.3s;
+    }
+    .tl-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+    .tl-year {
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .tl-degree {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+    .tl-institution {
+      font-size: 0.875rem;
+      color: var(--accent3);
+      margin-bottom: 6px;
+    }
+    .tl-location {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* ===== RESEARCH ===== */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .research-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 24px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .research-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s;
+    }
+    .research-card:hover::before { transform: scaleX(1); }
+    .research-card:hover {
+      border-color: rgba(0,212,255,0.3);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+      transform: translateY(-3px);
+    }
+    .research-num {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .research-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 8px;
+    }
+    .research-desc {
+      font-size: 0.845rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===== PUBLICATIONS ===== */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      transition: all 0.3s;
+    }
+    .pub-card:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+    }
+    .pub-journal {
+      min-width: 90px;
+      background: rgba(0,212,255,0.08);
+      border: 1px solid rgba(0,212,255,0.2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+    .pub-info { flex: 1; }
+    .pub-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--heading);
+      margin-bottom: 5px;
+      line-height: 1.45;
+    }
+    .pub-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ===== TOOLS ===== */
+    .tools-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .tool-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 10px 20px;
+      font-size: 0.875rem;
+      color: var(--text);
+      font-weight: 500;
+      transition: all 0.25s;
+      cursor: default;
+    }
+    .tool-pill:hover {
+      border-color: var(--accent2);
+      box-shadow: var(--glow2);
+      color: var(--heading);
+    }
+    .tool-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+    }
+
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .contact-text {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      transition: all 0.3s;
+      color: var(--text);
+    }
+    .contact-item:hover {
+      border-color: var(--accent);
+      box-shadow: var(--glow);
+      transform: translateX(4px);
+    }
+    .contact-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .contact-icon.email { background: rgba(0,212,255,0.1); }
+    .contact-icon.phone { background: rgba(34,197,94,0.1); }
+    .contact-icon.linkedin { background: rgba(59,130,246,0.1); }
+    .contact-icon.orcid { background: rgba(124,58,237,0.1); }
+    .contact-icon.scholar { background: rgba(251,146,60,0.1); }
+    .contact-detail strong {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 2px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .contact-detail span {
+      font-size: 0.9rem;
+      color: var(--heading);
+      font-weight: 500;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+    }
+    .footer-text {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .footer-text a { color: var(--accent); text-decoration: none; }
+
+    /* ===== FADE-IN ANIMATION ===== */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .research-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-desc { max-width: 100%; }
+      .hero-cta { justify-content: center; }
+    }
+    @media (max-width: 600px) {
+      .skills-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANIMATED BACKGROUND CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="container">
+    <a class="nav-logo" href="#hero">Dr.<span> Jawad</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">Ph.D. Electrical Engineering — 2025</div>
+        <h1 class="hero-name">
+          Dr. Jawad<br><span class="highlight">Ahmad Khan</span>
+        </h1>
+        <p class="hero-title">RF &amp; Antenna Engineer · Nazarbayev University</p>
+        <p class="hero-desc">
+          Specializing in antenna design for biomedical and IoT applications,
+          with a focus on wearable and implantable devices to advance Wireless
+          Body Area Networks (WBANs). Published in IEEE Access, IEEE AWPL, and
+          Scientific Reports.
+        </p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Get in Touch ↗</a>
+          <a href="#research" class="btn btn-outline">View Research</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="avatar-ring">
+          <div class="orbit-dot"></div>
+          <div class="orbit-dot"></div>
+          <div class="orbit-dot"></div>
+          <div class="avatar-inner">
+            <img src="jawad.png" alt="Dr. Jawad Ahmad Khan" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="container">
+  <div class="stats-grid fade-up">
+    <div class="stat-card">
+      <div class="stat-number">8+</div>
+      <div class="stat-label">Years Research</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">IEEE</div>
+      <div class="stat-label">Published Author</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">MIMO</div>
+      <div class="stat-label">Antenna Specialist</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">WBAN</div>
+      <div class="stat-label">Biomedical Focus</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid fade-up">
+      <div class="about-text">
+        <div class="section-label">About Me</div>
+        <div class="divider"></div>
+        <h2 class="section-title">Pushing the Boundaries of <span>Wireless Engineering</span></h2>
+        <p>
+          I am a Ph.D. graduate in Electrical Engineering from Nazarbayev University, Astana,
+          Kazakhstan (2025), with a research focus at the intersection of RF/microwave engineering
+          and biomedical technology.
+        </p>
+        <p>
+          My doctoral work explores wearable and implantable antenna systems designed to operate
+          reliably on and inside the human body — enabling next-generation healthcare monitoring,
+          remote diagnostics, and connected medical implants.
+        </p>
+        <p>
+          I combine rigorous electromagnetic simulation with hands-on prototyping, leveraging
+          industry-standard tools such as CST Studio Suite, Ansys HFSS, and MATLAB to develop
+          compact, high-performance antennas for real-world deployment.
+        </p>
+      </div>
+
+      <ul class="info-list">
+        <li>
+          <span class="icon">🎓</span>
+          <div><strong>Current Status</strong><span>Ph.D. Graduate — Nazarbayev University</span></div>
+        </li>
+        <li>
+          <span class="icon">📍</span>
+          <div><strong>Location</strong><span>Astana, Kazakhstan</span></div>
+        </li>
+        <li>
+          <span class="icon">🔬</span>
+          <div><strong>Research Domain</strong><span>Wearable &amp; Implantable Antennas, WBANs</span></div>
+        </li>
+        <li>
+          <span class="icon">📡</span>
+          <div><strong>Specialisation</strong><span>RF/Microwave, MIMO, mm-Wave Engineering</span></div>
+        </li>
+        <li>
+          <span class="icon">📧</span>
+          <div><strong>Email</strong><span>jawad.ahmad@nu.edu.kz</span></div>
+        </li>
+        <li>
+          <span class="icon">💬</span>
+          <div><strong>WhatsApp / Telegram</strong><span>+7 775 356 8569</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Expertise</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Core <span>Technical Skills</span></h2>
+      <p class="section-sub">A focused toolkit built through years of hands-on research and academic collaboration.</p>
+    </div>
+
+    <div class="skills-grid fade-up">
+      <div class="skill-card">
+        <div class="skill-icon">📡</div>
+        <div class="skill-name">Antenna Design</div>
+        <div class="skill-desc">Design and analysis of microstrip, MIMO, flexible, wearable, and implantable antenna systems for biomedical applications.</div>
+        <div class="skill-tags">
+          <span class="tag">Wearable</span>
+          <span class="tag">Implantable</span>
+          <span class="tag">MIMO</span>
+          <span class="tag">mm-Wave</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🖥️</div>
+        <div class="skill-name">EM Simulation</div>
+        <div class="skill-desc">Full-wave electromagnetic simulation and parametric optimization of complex antenna geometries and propagation environments.</div>
+        <div class="skill-tags">
+          <span class="tag">CST Studio</span>
+          <span class="tag">Ansys HFSS</span>
+          <span class="tag">FEM/FDTD</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">RF Engineering</div>
+        <div class="skill-desc">RF front-end design, impedance matching, S-parameter analysis, and microwave circuit integration for wireless systems.</div>
+        <div class="skill-tags">
+          <span class="tag">S-Parameters</span>
+          <span class="tag">Impedance Match</span>
+          <span class="tag">Filters</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🧮</div>
+        <div class="skill-name">MATLAB &amp; Automation</div>
+        <div class="skill-desc">MATLAB scripting and CST API automation for batch simulations, post-processing, and data-driven design optimization workflows.</div>
+        <div class="skill-tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">CST API</span>
+          <span class="tag">Automation</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🏥</div>
+        <div class="skill-name">Biomedical Applications</div>
+        <div class="skill-desc">Antenna integration with phantoms and biological tissue models for SAR analysis, body-centric channel modelling, and clinical safety compliance.</div>
+        <div class="skill-tags">
+          <span class="tag">SAR</span>
+          <span class="tag">WBANs</span>
+          <span class="tag">IoT Medical</span>
+        </div>
+      </div>
+
+      <div class="skill-card">
+        <div class="skill-icon">🔧</div>
+        <div class="skill-name">Prototyping &amp; Measurement</div>
+        <div class="skill-desc">Fabrication of flexible and biocompatible antenna prototypes using defected ground structures, metasurfaces, and novel substrate materials.</div>
+        <div class="skill-tags">
+          <span class="tag">Flexible PCB</span>
+          <span class="tag">DGS</span>
+          <span class="tag">Metasurface</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div style="margin-top:48px;" class="fade-up">
+      <p class="section-label" style="margin-bottom:18px;">Software &amp; Tools</p>
+      <div class="tools-flex">
+        <span class="tool-pill"><span class="tool-dot"></span>CST Studio Suite</span>
+        <span class="tool-pill"><span class="tool-dot"></span>Ansys HFSS</span>
+        <span class="tool-pill"><span class="tool-dot"></span>MATLAB</span>
+        <span class="tool-pill"><span class="tool-dot"></span>CST API / VBA</span>
+        <span class="tool-pill"><span class="tool-dot"></span>ADS</span>
+        <span class="tool-pill"><span class="tool-dot"></span>Python (NumPy/Matplotlib)</span>
+        <span class="tool-pill"><span class="tool-dot"></span>Microsoft Office</span>
+        <span class="tool-pill"><span class="tool-dot"></span>LaTeX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Academic Background</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Education <span>Timeline</span></h2>
+      <p class="section-sub">A continuous academic journey from electronics engineering to doctoral research in wireless systems.</p>
+    </div>
+
+    <div class="timeline fade-up">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">2020 – 2025</div>
+          <div class="tl-degree">Ph.D. in Electrical Engineering</div>
+          <div class="tl-institution">Nazarbayev University</div>
+          <div class="tl-location">📍 Astana, Kazakhstan</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">2017 – 2020</div>
+          <div class="tl-degree">M.S. in Electrical Engineering</div>
+          <div class="tl-institution">International Islamic University Islamabad (IIUI)</div>
+          <div class="tl-location">📍 Islamabad, Pakistan</div>
+        </div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">2013 – 2017</div>
+          <div class="tl-degree">B.S. in Electronics Engineering</div>
+          <div class="tl-institution">International Islamic University Islamabad (IIUI)</div>
+          <div class="tl-location">📍 Islamabad, Pakistan</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section id="research">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Research Focus</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Key Research <span>Areas</span></h2>
+      <p class="section-sub">Bridging the gap between electromagnetic theory and real-world biomedical and IoT applications.</p>
+    </div>
+
+    <div class="research-grid fade-up">
+      <div class="research-card">
+        <div class="research-num">01</div>
+        <div class="research-title">Wearable &amp; Implantable Antennas</div>
+        <div class="research-desc">Design of compact, low-profile antenna systems that operate on and inside the human body, enabling wireless health monitoring and medical telemetry in IEEE MICS and ISM bands.</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-num">02</div>
+        <div class="research-title">MIMO Antenna Systems</div>
+        <div class="research-desc">Low-profile millimeter-wave MIMO antenna arrays with advanced mutual coupling reduction techniques including DGS, metasurfaces, and electromagnetic bandgap structures.</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-num">03</div>
+        <div class="research-title">Wireless Body Area Networks</div>
+        <div class="research-desc">End-to-end WBAN performance analysis — antenna characterisation, body-centric channel modelling, SAR compliance, and link-budget evaluation in realistic human tissue environments.</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-num">04</div>
+        <div class="research-title">Flexible &amp; Biocompatible Substrates</div>
+        <div class="research-desc">Exploration of flexible and biocompatible dielectric materials for conformal antenna fabrication, ensuring mechanical durability and biocompatibility for long-term implantable use.</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-num">05</div>
+        <div class="research-title">Metasurfaces &amp; DGS</div>
+        <div class="research-desc">Application of metasurface superstrates and defected ground structures to enhance antenna gain, reduce back-radiation toward the body, and achieve bandwidth enhancement.</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-num">06</div>
+        <div class="research-title">IoT RF Systems</div>
+        <div class="research-desc">Antenna solutions for Internet-of-Things deployments requiring compact form factors, multi-band operation, and integration with emerging 5G/6G millimeter-wave infrastructure.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Academic Output</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Selected <span>Publications</span></h2>
+      <p class="section-sub">7 first-author journal papers published in IEEE Access, IEEE AWPL, Scientific Reports, Results in Engineering, Journal of Electronic Materials, and Wireless Personal Communications.</p>
+    </div>
+
+    <div class="pub-list fade-up">
+
+      <div class="pub-card">
+        <div class="pub-journal">IEEE<br>Access<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
+        <div class="pub-info">
+          <div class="pub-title">Reduced Inter-Element Interference mmWave MIMO Antenna and Its Application in WBAN</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi ·
+            IEEE Access, Vol. 13, pp. 70947–70963, Apr. 2025 ·
+            <a href="https://doi.org/10.1109/ACCESS.2025.3562632" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">IEEE<br>AWPL<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
+        <div class="pub-info">
+          <div class="pub-title">A Hybrid Technique for Mutual Coupling Reduction in a Compact Dual-Band Millimeter-Wave MIMO Antenna</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi, F. Falcone ·
+            IEEE Antennas &amp; Wireless Propagation Letters, Vol. 24, No. 7, pp. 2054–2058, 2025 ·
+            <a href="https://doi.org/10.1109/LAWP.2025.3555397" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">Scientific<br>Reports<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
+        <div class="pub-info">
+          <div class="pub-title">A Highly Efficient Triple Band Metasurface Enabled Absorber for 5G/6G Applications</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong> et al. ·
+            Scientific Reports (Nature Publishing Group), Aug. 2025 ·
+            <a href="https://doi.org/10.1038/s41598-025-12790-1" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">IEEE<br>Access<br><span style="font-size:0.62rem;opacity:0.7;">2024</span></div>
+        <div class="pub-info">
+          <div class="pub-title">Design and Analysis of a Low Profile Millimeter-Wave Band Vivaldi MIMO Antenna for Wearable WBAN Applications</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi, A. Bakytbekov, F. Falcone ·
+            IEEE Access, Vol. 12, pp. 70420–70433, May 2024 ·
+            <a href="https://doi.org/10.1109/ACCESS.2024.3401865" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">Results in<br>Engineering<br><span style="font-size:0.62rem;opacity:0.7;">2026</span></div>
+        <div class="pub-info">
+          <div class="pub-title">Orthogonal Eight-Element MIMO Antenna for Dual-Band 28/38 GHz mmWave Communications</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong> et al. ·
+            Results in Engineering, Mar. 2026 ·
+            <a href="https://doi.org/10.1016/j.rineng.2025.108928" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">J. Electronic<br>Materials<br><span style="font-size:0.62rem;opacity:0.7;">2026</span></div>
+        <div class="pub-info">
+          <div class="pub-title">Compact Quad-Port MIMO Antenna with Intrinsic Self-Decoupling for mmWave Applications</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong> et al. ·
+            Journal of Electronic Materials, Feb. 2026 ·
+            <a href="https://doi.org/10.1007/s11664-025-12628-6" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">Wireless<br>Personal<br>Comm.<br><span style="font-size:0.62rem;opacity:0.7;">2026</span></div>
+        <div class="pub-info">
+          <div class="pub-title">Hybrid Electromagnetic Decoupling-Based Isolation Enhanced Compact MIMO Antenna for Wireless Communications</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong> et al. ·
+            Wireless Personal Communications, Jan. 2026 ·
+            <a href="https://doi.org/10.1007/s11277-025-11902-4" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:32px; display:flex; gap:14px; flex-wrap:wrap;" class="fade-up">
+      <a href="https://scholar.google.com/citations?user=Y-fWdyAAAAAJ&hl=en" target="_blank" class="btn btn-primary">
+        Google Scholar ↗
+      </a>
+      <a href="https://orcid.org/0000-0002-2342-5525" target="_blank" class="btn btn-outline">
+        ORCID Profile ↗
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Get In Touch</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Let's <span>Connect</span></h2>
+    </div>
+
+    <div class="contact-grid fade-up">
+      <div>
+        <p class="contact-text">
+          Whether you're interested in research collaboration, academic opportunities,
+          or a professional discussion on RF and antenna engineering — I'd love to hear from you.
+          Reach out through any of the channels below.
+        </p>
+        <div class="hero-cta">
+          <a href="mailto:jawad.ahmad@nu.edu.kz" class="btn btn-primary">Send Email ↗</a>
+        </div>
+      </div>
+
+      <div class="contact-links">
+        <a href="mailto:jawad.ahmad@nu.edu.kz" class="contact-item">
+          <div class="contact-icon email">📧</div>
+          <div class="contact-detail">
+            <strong>Email</strong>
+            <span>jawad.ahmad@nu.edu.kz</span>
+          </div>
+        </a>
+
+        <a href="https://wa.me/77753568569" target="_blank" class="contact-item">
+          <div class="contact-icon phone">💬</div>
+          <div class="contact-detail">
+            <strong>WhatsApp / Telegram</strong>
+            <span>+7 775 356 8569</span>
+          </div>
+        </a>
+
+        <a href="https://linkedin.com/in/jawadmmd/" target="_blank" class="contact-item">
+          <div class="contact-icon linkedin">🔗</div>
+          <div class="contact-detail">
+            <strong>LinkedIn</strong>
+            <span>linkedin.com/in/jawadmmd</span>
+          </div>
+        </a>
+
+        <a href="https://orcid.org/0000-0002-2342-5525" target="_blank" class="contact-item">
+          <div class="contact-icon orcid">🔬</div>
+          <div class="contact-detail">
+            <strong>ORCID</strong>
+            <span>0000-0002-2342-5525</span>
+          </div>
+        </a>
+
+        <a href="https://scholar.google.com" target="_blank" class="contact-item">
+          <div class="contact-icon scholar">📚</div>
+          <div class="contact-detail">
+            <strong>Google Scholar</strong>
+            <span>View Publications</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <p class="footer-text">
+      © 2025 Dr. Jawad Ahmad Khan · All Rights Reserved
+    </p>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script>
+/* ---- PARTICLE CANVAS BACKGROUND ---- */
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+
+let W, H, particles = [], connections = [];
+
+function resize() {
+  W = canvas.width  = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+}
+window.addEventListener('resize', () => { resize(); initParticles(); });
+resize();
+
+class Particle {
+  constructor() { this.reset(true); }
+  reset(initial) {
+    this.x  = Math.random() * W;
+    this.y  = initial ? Math.random() * H : -10;
+    this.vx = (Math.random() - 0.5) * 0.35;
+    this.vy = (Math.random() - 0.5) * 0.35;
+    this.r  = Math.random() * 1.6 + 0.4;
+    const pick = Math.random();
+    this.color = pick < 0.5 ? '#00d4ff' : pick < 0.8 ? '#7c3aed' : '#06b6d4';
+    this.alpha = Math.random() * 0.6 + 0.2;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    if (this.x < -20 || this.x > W + 20 || this.y < -20 || this.y > H + 20) this.reset(false);
+  }
+  draw() {
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+}
+
+function initParticles() {
+  const count = Math.floor((W * H) / 9000);
+  particles = Array.from({ length: count }, () => new Particle());
+}
+initParticles();
+
+let mouse = { x: W / 2, y: H / 2 };
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+function drawConnections() {
+  const MAX_DIST = 130;
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < MAX_DIST) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = '#00d4ff';
+        ctx.globalAlpha = (1 - dist / MAX_DIST) * 0.1;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+  }
+}
+
+function drawGrid() {
+  const step = 80;
+  ctx.strokeStyle = 'rgba(0, 212, 255, 0.025)';
+  ctx.lineWidth = 1;
+  ctx.globalAlpha = 1;
+  for (let x = 0; x < W; x += step) {
+    ctx.beginPath();
+    ctx.moveTo(x, 0); ctx.lineTo(x, H);
+    ctx.stroke();
+  }
+  for (let y = 0; y < H; y += step) {
+    ctx.beginPath();
+    ctx.moveTo(0, y); ctx.lineTo(W, y);
+    ctx.stroke();
+  }
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  ctx.clearRect(0, 0, W, H);
+
+  // Gradient overlay
+  const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
+  grad.addColorStop(0, 'rgba(13, 31, 60, 0.0)');
+  grad.addColorStop(1, 'rgba(5, 11, 24, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  drawGrid();
+  drawConnections();
+  particles.forEach(p => { p.update(); p.draw(); });
+
+  // Mouse glow
+  const mGrad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 180);
+  mGrad.addColorStop(0, 'rgba(0,212,255,0.04)');
+  mGrad.addColorStop(1, 'rgba(0,212,255,0)');
+  ctx.fillStyle = mGrad;
+  ctx.fillRect(0, 0, W, H);
+}
+animate();
+
+/* ---- SCROLL FADE-IN ---- */
+const fadeEls = document.querySelectorAll('.fade-up');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+fadeEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
