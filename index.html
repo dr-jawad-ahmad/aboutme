@@ -687,6 +687,163 @@
       font-weight: 500;
     }
 
+    /* ===== GALLERY ===== */
+    .gallery-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 100px;
+      padding: 8px 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      letter-spacing: 0.3px;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: var(--glow);
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      cursor: pointer;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .gallery-item:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+      border-color: var(--accent);
+    }
+    .gallery-item.tall { grid-row: span 2; aspect-ratio: unset; min-height: 340px; }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img { transform: scale(1.05); }
+    .gallery-placeholder {
+      width: 100%; height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--card), var(--surface));
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .gallery-placeholder .ph-icon { font-size: 2.2rem; opacity: 0.4; }
+    .gallery-placeholder .ph-text {
+      font-size: 0.75rem;
+      color: var(--muted);
+      opacity: 0.6;
+      line-height: 1.4;
+    }
+    .gallery-caption-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(5,11,24,0.88));
+      padding: 28px 14px 10px;
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      text-align: center;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5,11,24,0.92) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+      z-index: 2;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-overlay-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 4px;
+    }
+    .gallery-overlay-cat {
+      font-size: 0.7rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(5,11,24,0.96);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 0 60px rgba(0,212,255,0.2);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 24px;
+      font-size: 2rem;
+      color: var(--muted);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+    .lightbox-close:hover { color: var(--accent); }
+    .lightbox-caption {
+      position: absolute;
+      bottom: 24px;
+      left: 50%; transform: translateX(-50%);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 900px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.tall { grid-row: span 1; min-height: unset; aspect-ratio: 4/3; }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+    }
+
     /* ===== FOOTER ===== */
     footer {
       position: relative;
@@ -746,6 +903,7 @@
       <li><a href="#education">Education</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
@@ -1163,6 +1321,186 @@
   </div>
 </section>
 
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Portfolio</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Research <span>Gallery</span></h2>
+      <p class="section-sub">Simulations, fabricated prototypes, measurements, conference visits, and poster presentations.</p>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="gallery-filters fade-up">
+      <button class="filter-btn active" onclick="filterGallery('prototype', this)">Prototypes</button>
+      <button class="filter-btn" onclick="filterGallery('measurement', this)">Measurements</button>
+      <button class="filter-btn" onclick="filterGallery('conference', this)">Conferences &amp; Posters</button>
+      <button class="filter-btn" onclick="filterGallery('personal', this)">Personal</button>
+    </div>
+
+    <!-- GRID -->
+    <div class="gallery-grid fade-up" id="galleryGrid">
+
+      <!-- PROTOTYPES -->
+      <div class="gallery-item" data-cat="prototype" onclick="openLightbox(this)">
+        <img src="IMG_1049.JPG" alt="Ultra-compact circular MIMO antenna on fingertip" />
+        <div class="gallery-caption-bar">Ultra-compact MIMO antenna — fingertip-scale fabrication</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Ultra-Compact MIMO Antenna — Fingertip Scale</div>
+          <div class="gallery-overlay-cat">Prototype</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="prototype" onclick="openLightbox(this)">
+        <img src="IMG_6554.JPG" alt="Compact dual-port MIMO antenna prototype" />
+        <div class="gallery-caption-bar">Dual-port MIMO antenna prototype with SMA connectors</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Dual-Port MIMO Antenna Prototype</div>
+          <div class="gallery-overlay-cat">Prototype</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="prototype" onclick="openLightbox(this)">
+        <img src="IMG_9449.JPG" alt="Miniature antenna on SMA probe tip" />
+        <div class="gallery-caption-bar">Miniature patch antenna mounted on SMA probe tip</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Miniature Antenna on SMA Probe</div>
+          <div class="gallery-overlay-cat">Prototype</div>
+        </div>
+      </div>
+
+      <!-- MEASUREMENTS -->
+      <div class="gallery-item" data-cat="prototype" onclick="openLightbox(this)">
+        <img src="IMG_2423.JPG" alt="mmWave flexible MIMO array antenna prototype" />
+        <div class="gallery-caption-bar">Flexible mmWave MIMO array — fabricated prototype</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Flexible mmWave MIMO Array — Fabricated Prototype</div>
+          <div class="gallery-overlay-cat">Prototype</div>
+        </div>
+      </div>
+
+      <div class="gallery-item tall" data-cat="prototype" onclick="openLightbox(this)">
+        <img src="IMG_2427.JPG" alt="4-port MIMO antenna prototype in anechoic chamber" />
+        <div class="gallery-caption-bar">4-port MIMO antenna prototype — anechoic chamber setup</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">4-Port MIMO Antenna — Fabricated Prototype</div>
+          <div class="gallery-overlay-cat">Prototype</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="measurement" onclick="openLightbox(this)">
+        <img src="IMG_6865.JPG" alt="Network analyzer measurement setup with laptop showing radiation pattern" />
+        <div class="gallery-caption-bar">Live radiation pattern measurement with VNA and laptop</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Radiation Pattern Live Measurement Setup</div>
+          <div class="gallery-overlay-cat">Measurement</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="measurement" onclick="openLightbox(this)">
+        <img src="IMG_8391.JPG" alt="WBAN antenna worn on human wrist for on-body measurement" />
+        <div class="gallery-caption-bar">On-body WBAN antenna tested on human wrist — in-situ measurement</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">On-Body WBAN Antenna — Wrist Measurement</div>
+          <div class="gallery-overlay-cat">Measurement</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="measurement" onclick="openLightbox(this)">
+        <img src="IMG_8402.JPG" alt="Antenna on biological tissue phantom in anechoic chamber" />
+        <div class="gallery-caption-bar">Biological tissue phantom test for implantable antenna characterization</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Tissue Phantom — Implantable Antenna Test</div>
+          <div class="gallery-overlay-cat">Measurement</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="prototype" onclick="openLightbox(this)">
+        <img src="IMG_9269.JPG" alt="4-port MIMO antenna array prototype" />
+        <div class="gallery-caption-bar">4-port MIMO antenna array — fabricated PCB prototype</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">4-Port MIMO Antenna Array — PCB Prototype</div>
+          <div class="gallery-overlay-cat">Prototype</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="prototype" onclick="openLightbox(this)">
+        <img src="IMG_9655.JPG" alt="Triple-band patch array antenna prototype" />
+        <div class="gallery-caption-bar">Triple-band patch array antenna — compact prototype design</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Triple-Band Patch Array — Compact Prototype</div>
+          <div class="gallery-overlay-cat">Prototype</div>
+        </div>
+      </div>
+
+      <!-- CONFERENCES & POSTERS -->
+      <div class="gallery-item tall" data-cat="conference" onclick="openLightbox(this)">
+        <img src="IMG_1170.PNG" alt="IEEE APMC 2024 Bali Indonesia conference" />
+        <div class="gallery-caption-bar">IEEE APMC 2024 — Anvaya Beach Resort, Bali, Indonesia</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">IEEE APMC 2024 — Bali, Indonesia</div>
+          <div class="gallery-overlay-cat">Conference</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="conference" onclick="openLightbox(this)">
+        <img src="IMG_2313.JPG" alt="IEEE APMC 2024 Asia-Pacific Microwave Conference attendance" />
+        <div class="gallery-caption-bar">Attending IEEE APMC 2024 — Asia-Pacific Microwave Conference</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">IEEE APMC 2024 — Asia-Pacific Microwave Conference</div>
+          <div class="gallery-overlay-cat">Conference</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="conference" onclick="openLightbox(this)">
+        <img src="dd0782b1-5b9e-433f-b261-158607410c64.jpg" alt="IEEE APMC 2024 conference badge Bali" />
+        <div class="gallery-caption-bar">IEEE APMC 2024 — Nov 17–20, Bali, Indonesia</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">IEEE APMC 2024 — Conference Badge</div>
+          <div class="gallery-overlay-cat">Conference</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="conference" onclick="openLightbox(this)">
+        <img src="b1050838-3762-470b-bf33-d697fd960eb7.jpg" alt="Poster session presenting mmWave MIMO antenna research" />
+        <div class="gallery-caption-bar">Poster session — Compact mmWave MIMO antenna for 5G applications</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">Poster Session — mmWave MIMO Antenna for 5G</div>
+          <div class="gallery-overlay-cat">Poster</div>
+        </div>
+      </div>
+
+      <!-- PERSONAL -->
+      <div class="gallery-item" data-cat="personal" onclick="openLightbox(this)">
+        <img src="IMG_2891.JPG" alt="PhD Graduation Ceremony Class of 2025 Nazarbayev University" />
+        <div class="gallery-caption-bar">PhD Graduation Ceremony — Class of 2025, Nazarbayev University</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">PhD Graduation Ceremony — Class of 2025</div>
+          <div class="gallery-overlay-cat">Personal</div>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-cat="personal" onclick="openLightbox(this)">
+        <img src="IMG_2909.JPG" alt="Receiving PhD diploma in RF research lab" />
+        <div class="gallery-caption-bar">Receiving the PhD diploma — RF & Antenna Research Lab</div>
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-title">PhD Diploma — RF Research Lab</div>
+          <div class="gallery-overlay-cat">Personal</div>
+        </div>
+      </div>
+
+    </div><!-- /gallery-grid -->
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
 <!-- ============ CONTACT ============ -->
 <section id="contact">
   <div class="container">
@@ -1350,6 +1688,46 @@ function animate() {
   ctx.fillRect(0, 0, W, H);
 }
 animate();
+
+/* ---- GALLERY FILTER ---- */
+function filterGallery(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    item.style.display = item.dataset.cat === cat ? '' : 'none';
+  });
+}
+// Default: show only Prototypes on load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.gallery-item').forEach(item => {
+    if (item.dataset.cat !== 'prototype') item.style.display = 'none';
+  });
+});
+
+/* ---- LIGHTBOX ---- */
+function openLightbox(item) {
+  const img = item.querySelector('img');
+  const title = item.querySelector('.gallery-overlay-title')?.textContent || '';
+  const cat   = item.querySelector('.gallery-overlay-cat')?.textContent || '';
+  const lb    = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  if (img) {
+    lbImg.src = img.src;
+    lbImg.alt = title;
+    lbImg.style.display = '';
+  } else {
+    lbImg.style.display = 'none';
+  }
+  lbCap.textContent = title + (cat ? ' · ' + cat : '');
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 
 /* ---- SCROLL FADE-IN ---- */
 const fadeEls = document.querySelectorAll('.fade-up');
