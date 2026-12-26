@@ -15,18 +15,20 @@
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --bg:        #050b18;
-      --surface:   #0a1628;
-      --card:      #0d1f3c;
-      --border:    #1a3a6a;
-      --accent:    #00d4ff;
-      --accent2:   #7c3aed;
-      --accent3:   #06b6d4;
-      --text:      #e2e8f0;
-      --muted:     #94a3b8;
-      --heading:   #f8fafc;
-      --glow:      0 0 20px rgba(0,212,255,0.35);
-      --glow2:     0 0 30px rgba(124,58,237,0.3);
+      --bg:        #f5f7fa;
+      --surface:   #ffffff;
+      --card:      #ffffff;
+      --border:    #d9e1ea;
+      --accent:    #0f6fa8;
+      --accent2:   #0f6fa8;
+      --accent3:   #0f6fa8;
+      --navy:      #12263f;
+      --sky:       #7cc4ee;
+      --text:      #26323f;
+      --muted:     #566473;
+      --heading:   #0f1c2b;
+      --glow:      0 4px 16px rgba(18,38,63,0.12);
+      --glow2:     0 4px 16px rgba(18,38,63,0.12);
     }
     html { scroll-behavior: smooth; }
     body {
@@ -35,14 +37,6 @@
       color: var(--text);
       overflow-x: hidden;
       line-height: 1.7;
-    }
-
-    /* ===== CANVAS BACKGROUND ===== */
-    #bg-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
     }
 
     /* ===== SCROLLBAR ===== */
@@ -67,7 +61,7 @@
       padding: 16px 0;
       background: rgba(5, 11, 24, 0.82);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(0,212,255,0.08);
+      border-bottom: 1px solid rgba(15,111,168,0.08);
       transition: background 0.3s;
     }
     nav .container {
@@ -126,8 +120,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(0,212,255,0.08);
-      border: 1px solid rgba(0,212,255,0.2);
+      background: rgba(15,111,168,0.08);
+      border: 1px solid rgba(15,111,168,0.2);
       border-radius: 100px;
       padding: 5px 14px;
       font-size: 0.75rem;
@@ -200,7 +194,7 @@
     }
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 0 32px rgba(0,212,255,0.5);
+      box-shadow: 0 0 32px rgba(15,111,168,0.5);
     }
     .btn-outline {
       background: transparent;
@@ -209,7 +203,7 @@
     }
     .btn-outline:hover {
       border-color: var(--accent);
-      background: rgba(0,212,255,0.06);
+      background: rgba(15,111,168,0.06);
       transform: translateY(-2px);
     }
 
@@ -440,8 +434,8 @@
       margin-top: 12px;
     }
     .tag {
-      background: rgba(0,212,255,0.08);
-      border: 1px solid rgba(0,212,255,0.18);
+      background: rgba(15,111,168,0.08);
+      border: 1px solid rgba(15,111,168,0.18);
       color: var(--accent);
       border-radius: 6px;
       padding: 3px 10px;
@@ -548,14 +542,14 @@
     }
     .research-card:hover::before { transform: scaleX(1); }
     .research-card:hover {
-      border-color: rgba(0,212,255,0.3);
+      border-color: rgba(15,111,168,0.3);
       box-shadow: 0 8px 32px rgba(0,0,0,0.3);
       transform: translateY(-3px);
     }
     .research-num {
       font-size: 2.5rem;
       font-weight: 900;
-      background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(124,58,237,0.15));
+      background: linear-gradient(135deg, rgba(15,111,168,0.15), rgba(15,111,168,0.15));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -591,7 +585,7 @@
       text-align: left;
     }
     .cv-options a { display: block; padding: 12px 18px; color: var(--heading); font-size: 0.9rem; text-decoration: none; white-space: nowrap; }
-    .cv-options a:hover, .cv-options a:focus { background: rgba(0,212,255,0.12); }
+    .cv-options a:hover, .cv-options a:focus { background: rgba(15,111,168,0.12); }
     @media (max-width: 400px) { .stat-card { padding-left: 10px; padding-right: 10px; min-width: 0; } }
     .hero-open { font-size: 0.95rem; font-weight: 600; color: var(--heading); margin: 0 0 18px; }
 
@@ -612,7 +606,7 @@
       justify-content: center;
       min-height: 220px;
       text-align: center;
-      background: rgba(0,212,255,0.06);
+      background: rgba(15,111,168,0.06);
       border-right: 1px solid var(--border);
       position: relative;
     }
@@ -652,8 +646,8 @@
     }
     .pub-journal {
       min-width: 90px;
-      background: rgba(0,212,255,0.08);
-      border: 1px solid rgba(0,212,255,0.2);
+      background: rgba(15,111,168,0.08);
+      border: 1px solid rgba(15,111,168,0.2);
       border-radius: 8px;
       padding: 8px 12px;
       text-align: center;
@@ -752,10 +746,10 @@
       font-size: 1.15rem;
       flex-shrink: 0;
     }
-    .contact-icon.email { background: rgba(0,212,255,0.1); }
+    .contact-icon.email { background: rgba(15,111,168,0.1); }
     .contact-icon.phone { background: rgba(34,197,94,0.1); }
     .contact-icon.linkedin { background: rgba(59,130,246,0.1); }
-    .contact-icon.orcid { background: rgba(124,58,237,0.1); }
+    .contact-icon.orcid { background: rgba(15,111,168,0.1); }
     .contact-icon.scholar { background: rgba(251,146,60,0.1); }
     .contact-detail strong {
       display: block;
@@ -898,7 +892,7 @@
       max-height: 85vh;
       border-radius: 12px;
       object-fit: contain;
-      box-shadow: 0 0 60px rgba(0,212,255,0.2);
+      box-shadow: 0 0 60px rgba(15,111,168,0.2);
     }
     .lightbox-close {
       position: absolute;
@@ -986,12 +980,55 @@
       .stats-grid { grid-template-columns: 1fr 1fr; }
       
     }
+
+    /* ===== THEME: LIGHT PAGE, NAVY TOP ===== */
+    nav { background: var(--navy); border-bottom: 0; backdrop-filter: none; }
+    nav .nav-logo { color: var(--sky); }
+    nav .nav-logo span { color: #fff; }
+    nav .nav-links a { color: #dce6f0; }
+    nav .nav-links a:hover { color: var(--sky); }
+    nav .nav-toggle { color: #fff; border-color: rgba(255,255,255,0.35); }
+    #hero {
+      --heading: #ffffff; --text: #dce6f0; --muted: #c6d3e0;
+      --accent: var(--sky); --accent2: var(--sky); --accent3: var(--sky);
+      --border: rgba(255,255,255,0.4);
+      background: var(--navy);
+      overflow: hidden;
+    }
+    .hero-name .highlight, .section-title span, .stat-number {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      color: var(--accent);
+    }
+    .hero-badge { background: transparent; border-color: rgba(124,196,238,0.45); }
+    .btn-primary, .btn-primary:hover { background: var(--accent); box-shadow: none; }
+    #hero .btn-primary { color: var(--navy); }
+    #hero .btn-outline { color: #fff; }
+    .cv-options { background: #1b3555; border-color: var(--sky); }
+    .cv-options a:hover, .cv-options a:focus { background: rgba(255,255,255,0.12); }
+    .avatar-ring::before {
+      inset: auto;
+      left: 50%; top: 50%;
+      width: 640px; height: 640px;
+      transform: translate(-50%, -50%);
+      border-radius: 0;
+      animation: none;
+      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20600%22%20opacity%3D%220.28%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22140%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22280%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22580.0%22%20y2%3D%22300.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22542.5%22%20y2%3D%22440.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22440.0%22%20y2%3D%22542.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22300.0%22%20y2%3D%22580.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22160.0%22%20y2%3D%22542.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%2257.5%22%20y2%3D%22440.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%2220.0%22%20y2%3D%22300.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%2257.5%22%20y2%3D%22160.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22160.0%22%20y2%3D%2257.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22300.0%22%20y2%3D%2220.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22440.0%22%20y2%3D%2257.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22542.5%22%20y2%3D%22160.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cpolygon%20points%3D%22300.0%2C20.0%20309.8%2C20.8%20319.4%2C23.1%20328.7%2C27.1%20337.6%2C32.6%20345.9%2C39.8%20353.4%2C48.7%20360.0%2C59.5%20365.3%2C72.2%20369.1%2C87.2%20371.0%2C105.0%20370.2%2C126.2%20365.7%2C152.5%20355.0%2C187.3%20330.7%2C242.2%20300.0%2C300.0%20329.7%2C252.4%20359.7%2C211.5%20378.5%2C191.9%20392.5%2C181.6%20403.6%2C176.6%20412.5%2C175.0%20419.7%2C176.0%20425.3%2C179.0%20429.5%2C183.4%20432.4%2C188.9%20433.9%2C195.4%20434.0%2C202.7%20432.8%2C210.5%20430.2%2C218.7%20426.1%2C227.2%20420.6%2C235.9%20413.6%2C244.6%20404.9%2C253.3%20394.5%2C261.8%20382.1%2C270.1%20367.5%2C278.1%20350.4%2C285.6%20330.2%2C292.5%20306.3%2C298.7%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20302.1%2C300.8%20315.6%2C306.3%20327.2%2C312.1%20337.1%2C318.1%20345.5%2C324.2%20352.4%2C330.3%20358.0%2C336.2%20362.2%2C342.0%20365.1%2C347.3%20366.8%2C352.2%20367.2%2C356.4%20366.3%2C359.7%20364.1%2C361.9%20360.6%2C362.7%20355.6%2C361.7%20348.9%2C358.2%20340.1%2C351.3%20328.5%2C339.2%20312.1%2C318.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20317.7%2C336.2%20331.1%2C369.8%20338.3%2C394.9%20341.9%2C415.1%20342.8%2C431.8%20341.9%2C446.0%20339.4%2C458.0%20335.7%2C468.1%20331.1%2C476.4%20325.7%2C483.1%20319.8%2C488.3%20313.4%2C492.0%20306.8%2C494.2%20300.0%2C494.9%20293.2%2C494.2%20286.6%2C492.0%20280.2%2C488.3%20274.3%2C483.1%20268.9%2C476.4%20264.3%2C468.1%20260.6%2C458.0%20258.1%2C446.0%20257.2%2C431.8%20258.1%2C415.1%20261.7%2C394.9%20268.9%2C369.8%20282.3%2C336.2%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20287.9%2C318.0%20271.5%2C339.2%20259.9%2C351.3%20251.1%2C358.2%20244.4%2C361.7%20239.4%2C362.7%20235.9%2C361.9%20233.7%2C359.7%20232.8%2C356.4%20233.2%2C352.2%20234.9%2C347.3%20237.8%2C342.0%20242.0%2C336.2%20247.6%2C330.3%20254.5%2C324.2%20262.9%2C318.1%20272.8%2C312.1%20284.4%2C306.3%20297.9%2C300.8%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20293.7%2C298.7%20269.8%2C292.5%20249.6%2C285.6%20232.5%2C278.1%20217.9%2C270.1%20205.5%2C261.8%20195.1%2C253.3%20186.4%2C244.6%20179.4%2C235.9%20173.9%2C227.2%20169.8%2C218.7%20167.2%2C210.5%20166.0%2C202.7%20166.1%2C195.4%20167.6%2C188.9%20170.5%2C183.4%20174.7%2C179.0%20180.3%2C176.0%20187.5%2C175.0%20196.4%2C176.6%20207.5%2C181.6%20221.5%2C191.9%20240.3%2C211.5%20270.3%2C252.4%20300.0%2C300.0%20269.3%2C242.2%20245.0%2C187.3%20234.3%2C152.5%20229.8%2C126.2%20229.0%2C105.0%20230.9%2C87.2%20234.7%2C72.2%20240.0%2C59.5%20246.6%2C48.7%20254.1%2C39.8%20262.4%2C32.6%20271.3%2C27.1%20280.6%2C23.1%20290.2%2C20.8%20300.0%2C20.0%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%223%22/%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .avatar-inner { border: 4px solid var(--sky); }
+    .divider { background: var(--accent); }
+    .stats-grid { margin-top: 48px; }
+    .gallery-overlay-title, .gallery-caption-bar, .lightbox-caption, .lightbox-close { color: #fff; }
+    .gallery-overlay-cat { color: var(--sky); }
+    @media (max-width: 960px) {
+      .nav-links { background: var(--navy); border-bottom-color: rgba(255,255,255,0.2); }
+    }
+    @media (max-width: 480px) { .stat-number { font-size: 1.6rem; } }
   </style>
 </head>
 <body>
 
 <!-- ANIMATED BACKGROUND CANVAS -->
-<canvas id="bg-canvas"></canvas>
 
 <!-- NAVBAR -->
 <nav>
@@ -1044,9 +1081,6 @@
 
       <div class="hero-visual">
         <div class="avatar-ring">
-          <div class="orbit-dot"></div>
-          <div class="orbit-dot"></div>
-          <div class="orbit-dot"></div>
           <div class="avatar-inner">
             <img src="jawad-profile.jpg" alt="Dr. Jawad Ahmad" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
           </div>
@@ -2099,117 +2133,6 @@
 
 <!-- ============ SCRIPTS ============ -->
 <script>
-/* ---- PARTICLE CANVAS BACKGROUND ---- */
-const canvas = document.getElementById('bg-canvas');
-const ctx = canvas.getContext('2d');
-
-let W, H, particles = [], connections = [];
-
-function resize() {
-  W = canvas.width  = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-}
-window.addEventListener('resize', () => { resize(); initParticles(); });
-resize();
-
-class Particle {
-  constructor() { this.reset(true); }
-  reset(initial) {
-    this.x  = Math.random() * W;
-    this.y  = initial ? Math.random() * H : -10;
-    this.vx = (Math.random() - 0.5) * 0.35;
-    this.vy = (Math.random() - 0.5) * 0.35;
-    this.r  = Math.random() * 1.6 + 0.4;
-    const pick = Math.random();
-    this.color = pick < 0.5 ? '#00d4ff' : pick < 0.8 ? '#7c3aed' : '#06b6d4';
-    this.alpha = Math.random() * 0.6 + 0.2;
-  }
-  update() {
-    this.x += this.vx;
-    this.y += this.vy;
-    if (this.x < -20 || this.x > W + 20 || this.y < -20 || this.y > H + 20) this.reset(false);
-  }
-  draw() {
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
-    ctx.fillStyle = this.color;
-    ctx.globalAlpha = this.alpha;
-    ctx.fill();
-    ctx.globalAlpha = 1;
-  }
-}
-
-function initParticles() {
-  const count = Math.floor((W * H) / 9000);
-  particles = Array.from({ length: count }, () => new Particle());
-}
-initParticles();
-
-let mouse = { x: W / 2, y: H / 2 };
-window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-function drawConnections() {
-  const MAX_DIST = 130;
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < MAX_DIST) {
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.strokeStyle = '#00d4ff';
-        ctx.globalAlpha = (1 - dist / MAX_DIST) * 0.1;
-        ctx.lineWidth = 0.5;
-        ctx.stroke();
-        ctx.globalAlpha = 1;
-      }
-    }
-  }
-}
-
-function drawGrid() {
-  const step = 80;
-  ctx.strokeStyle = 'rgba(0, 212, 255, 0.025)';
-  ctx.lineWidth = 1;
-  ctx.globalAlpha = 1;
-  for (let x = 0; x < W; x += step) {
-    ctx.beginPath();
-    ctx.moveTo(x, 0); ctx.lineTo(x, H);
-    ctx.stroke();
-  }
-  for (let y = 0; y < H; y += step) {
-    ctx.beginPath();
-    ctx.moveTo(0, y); ctx.lineTo(W, y);
-    ctx.stroke();
-  }
-}
-
-function animate() {
-  requestAnimationFrame(animate);
-  ctx.clearRect(0, 0, W, H);
-
-  // Gradient overlay
-  const grad = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.max(W,H)*0.7);
-  grad.addColorStop(0, 'rgba(13, 31, 60, 0.0)');
-  grad.addColorStop(1, 'rgba(5, 11, 24, 0.0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, W, H);
-
-  drawGrid();
-  drawConnections();
-  particles.forEach(p => { p.update(); p.draw(); });
-
-  // Mouse glow
-  const mGrad = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 180);
-  mGrad.addColorStop(0, 'rgba(0,212,255,0.04)');
-  mGrad.addColorStop(1, 'rgba(0,212,255,0)');
-  ctx.fillStyle = mGrad;
-  ctx.fillRect(0, 0, W, H);
-}
-animate();
-
 /* ---- GALLERY FILTER ---- */
 const cvMenu = document.querySelector('.cv-menu');
 document.addEventListener('click', e => {
