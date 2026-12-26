@@ -2092,9 +2092,8 @@
 <footer>
   <div class="container">
     <p class="footer-text">
-      © 2026 Dr. Jawad Ahmad · All Rights Reserved
+      © 2026 Dr. Jawad Ahmad · All Rights Reserved<span id="footerNo"></span>
     </p>
-    <p class="footer-text" id="visitorCount" hidden></p>
   </div>
 </footer>
 
@@ -2278,9 +2277,7 @@ fetch('https://drjawadahmad.goatcounter.com/counter/' + encodeURIComponent('/abo
   .then(r => r.ok ? r.json() : null)
   .then(d => {
     if (!d || !d.count) return;
-    const el = document.getElementById('visitorCount');
-    el.textContent = 'Visitors: ' + d.count;
-    el.hidden = false;
+    document.getElementById('footerNo').textContent = ' · ' + String(d.count).replace(/\D/g, '');
   })
   .catch(() => {});
 </script>
