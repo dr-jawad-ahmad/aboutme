@@ -2094,6 +2094,7 @@
     <p class="footer-text">
       © 2026 Dr. Jawad Ahmad · All Rights Reserved
     </p>
+    <p class="footer-text" id="visitorCount" hidden></p>
   </div>
 </footer>
 
@@ -2271,6 +2272,17 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
 }, { threshold: 0.12 });
 fadeEls.forEach(el => obs.observe(el));
+</script>
+<script>
+fetch('https://drjawadahmad.goatcounter.com/counter/' + encodeURIComponent('/aboutme/') + '.json')
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (!d || !d.count) return;
+    const el = document.getElementById('visitorCount');
+    el.textContent = 'Visitors: ' + d.count;
+    el.hidden = false;
+  })
+  .catch(() => {});
 </script>
 <script data-goatcounter="https://drjawadahmad.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
