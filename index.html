@@ -1006,14 +1006,20 @@
     #hero .btn-outline { color: #fff; }
     .cv-options { background: #1b3555; border-color: var(--sky); }
     .cv-options a:hover, .cv-options a:focus { background: rgba(255,255,255,0.12); }
-    .avatar-ring::before {
-      inset: auto;
+    .avatar-ring::before { display: none; }
+    #heroPattern {
+      position: absolute;
       left: 50%; top: 50%;
       width: 640px; height: 640px;
       transform: translate(-50%, -50%);
-      border-radius: 0;
-      animation: none;
-      background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20600%20600%22%20opacity%3D%220.28%22%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%2270%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22140%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22210%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%22300%22%20cy%3D%22300%22%20r%3D%22280%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22580.0%22%20y2%3D%22300.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22542.5%22%20y2%3D%22440.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22440.0%22%20y2%3D%22542.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22300.0%22%20y2%3D%22580.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22160.0%22%20y2%3D%22542.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%2257.5%22%20y2%3D%22440.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%2220.0%22%20y2%3D%22300.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%2257.5%22%20y2%3D%22160.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22160.0%22%20y2%3D%2257.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22300.0%22%20y2%3D%2220.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22440.0%22%20y2%3D%2257.5%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cline%20x1%3D%22300%22%20y1%3D%22300%22%20x2%3D%22542.5%22%20y2%3D%22160.0%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%221%22/%3E%3Cpolygon%20points%3D%22300.0%2C20.0%20309.8%2C20.8%20319.4%2C23.1%20328.7%2C27.1%20337.6%2C32.6%20345.9%2C39.8%20353.4%2C48.7%20360.0%2C59.5%20365.3%2C72.2%20369.1%2C87.2%20371.0%2C105.0%20370.2%2C126.2%20365.7%2C152.5%20355.0%2C187.3%20330.7%2C242.2%20300.0%2C300.0%20329.7%2C252.4%20359.7%2C211.5%20378.5%2C191.9%20392.5%2C181.6%20403.6%2C176.6%20412.5%2C175.0%20419.7%2C176.0%20425.3%2C179.0%20429.5%2C183.4%20432.4%2C188.9%20433.9%2C195.4%20434.0%2C202.7%20432.8%2C210.5%20430.2%2C218.7%20426.1%2C227.2%20420.6%2C235.9%20413.6%2C244.6%20404.9%2C253.3%20394.5%2C261.8%20382.1%2C270.1%20367.5%2C278.1%20350.4%2C285.6%20330.2%2C292.5%20306.3%2C298.7%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20302.1%2C300.8%20315.6%2C306.3%20327.2%2C312.1%20337.1%2C318.1%20345.5%2C324.2%20352.4%2C330.3%20358.0%2C336.2%20362.2%2C342.0%20365.1%2C347.3%20366.8%2C352.2%20367.2%2C356.4%20366.3%2C359.7%20364.1%2C361.9%20360.6%2C362.7%20355.6%2C361.7%20348.9%2C358.2%20340.1%2C351.3%20328.5%2C339.2%20312.1%2C318.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20317.7%2C336.2%20331.1%2C369.8%20338.3%2C394.9%20341.9%2C415.1%20342.8%2C431.8%20341.9%2C446.0%20339.4%2C458.0%20335.7%2C468.1%20331.1%2C476.4%20325.7%2C483.1%20319.8%2C488.3%20313.4%2C492.0%20306.8%2C494.2%20300.0%2C494.9%20293.2%2C494.2%20286.6%2C492.0%20280.2%2C488.3%20274.3%2C483.1%20268.9%2C476.4%20264.3%2C468.1%20260.6%2C458.0%20258.1%2C446.0%20257.2%2C431.8%20258.1%2C415.1%20261.7%2C394.9%20268.9%2C369.8%20282.3%2C336.2%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20287.9%2C318.0%20271.5%2C339.2%20259.9%2C351.3%20251.1%2C358.2%20244.4%2C361.7%20239.4%2C362.7%20235.9%2C361.9%20233.7%2C359.7%20232.8%2C356.4%20233.2%2C352.2%20234.9%2C347.3%20237.8%2C342.0%20242.0%2C336.2%20247.6%2C330.3%20254.5%2C324.2%20262.9%2C318.1%20272.8%2C312.1%20284.4%2C306.3%20297.9%2C300.8%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20300.0%2C300.0%20293.7%2C298.7%20269.8%2C292.5%20249.6%2C285.6%20232.5%2C278.1%20217.9%2C270.1%20205.5%2C261.8%20195.1%2C253.3%20186.4%2C244.6%20179.4%2C235.9%20173.9%2C227.2%20169.8%2C218.7%20167.2%2C210.5%20166.0%2C202.7%20166.1%2C195.4%20167.6%2C188.9%20170.5%2C183.4%20174.7%2C179.0%20180.3%2C176.0%20187.5%2C175.0%20196.4%2C176.6%20207.5%2C181.6%20221.5%2C191.9%20240.3%2C211.5%20270.3%2C252.4%20300.0%2C300.0%20269.3%2C242.2%20245.0%2C187.3%20234.3%2C152.5%20229.8%2C126.2%20229.0%2C105.0%20230.9%2C87.2%20234.7%2C72.2%20240.0%2C59.5%20246.6%2C48.7%20254.1%2C39.8%20262.4%2C32.6%20271.3%2C27.1%20280.6%2C23.1%20290.2%2C20.8%20300.0%2C20.0%22%20fill%3D%22none%22%20stroke%3D%22%237cc4ee%22%20stroke-width%3D%223%22/%3E%3C/svg%3E") center / contain no-repeat;
+      pointer-events: none;
+    }
+    #antennaBg {
+      position: fixed;
+      inset: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
     .avatar-inner { border: 4px solid var(--sky); }
     .divider { background: var(--accent); }
@@ -1029,7 +1035,7 @@
       .hero-inner { gap: 44px; }
       .hero-visual { display: flex; order: -1; }
       .avatar-ring { width: 170px; height: 170px; }
-      .avatar-ring::before { width: 262px; height: 262px; }
+      #heroPattern { width: 262px; height: 262px; }
       .avatar-inner { border-width: 3px; }
     }
   </style>
@@ -1037,6 +1043,8 @@
 <body>
 
 <!-- ANIMATED BACKGROUND CANVAS -->
+
+<canvas id="antennaBg" aria-hidden="true"></canvas>
 
 <!-- NAVBAR -->
 <nav>
@@ -1089,6 +1097,7 @@
 
       <div class="hero-visual">
         <div class="avatar-ring">
+          <canvas id="heroPattern" aria-hidden="true"></canvas>
           <div class="avatar-inner">
             <img src="jawad-profile.jpg" alt="Dr. Jawad Ahmad" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />
           </div>
@@ -1103,19 +1112,19 @@
   <div class="stats-grid fade-up">
     <div class="stat-card">
       <div class="stat-number">8+</div>
-      <div class="stat-label">Years Research</div>
+      <div class="stat-label">Years in Research</div>
     </div>
     <div class="stat-card">
-      <div class="stat-number">IEEE</div>
-      <div class="stat-label">Published Author</div>
+      <div class="stat-number">26</div>
+      <div class="stat-label">Published Papers</div>
     </div>
     <div class="stat-card">
-      <div class="stat-number">MIMO</div>
-      <div class="stat-label">Antenna Specialist</div>
+      <div class="stat-number">10</div>
+      <div class="stat-label">Students Co&#8209;supervised</div>
     </div>
     <div class="stat-card">
-      <div class="stat-number">mmWave</div>
-      <div class="stat-label">Systems &amp; Sensing</div>
+      <div class="stat-number">3</div>
+      <div class="stat-label">Partner Countries</div>
     </div>
   </div>
 </div>
@@ -2141,6 +2150,126 @@
 
 <!-- ============ SCRIPTS ============ -->
 <script>
+/* ---- ANTENNA ANIMATIONS ---- */
+(() => {
+  const TAU = Math.PI * 2;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bg = document.getElementById('antennaBg'), hero = document.getElementById('heroPattern');
+  const bx = bg.getContext('2d'), hx = hero.getContext('2d');
+  let W = 0, H = 0, HS = 0;
+
+  function fit(c, w, h) {
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    c.width = w * d; c.height = h * d;
+    c.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
+  }
+  function size() {
+    W = innerWidth; H = innerHeight; HS = hero.offsetWidth;
+    fit(bg, W, H); fit(hero, HS, HS);
+  }
+
+  // Array factor of N elements, half-wavelength spacing, beam steered to angle s
+  function pattern(a, s, N) {
+    const u = Math.PI * (Math.sin(a) - Math.sin(s)) / 2, d = N * Math.sin(u);
+    let f = Math.abs(d) < 1e-6 ? 1 : Math.abs(Math.sin(N * u) / d);
+    f *= 0.2 + 0.4 * (1 + Math.cos(a));
+    return Math.max(0, 1 + 20 * Math.log10(Math.max(f, 1e-4)) / 30);
+  }
+  function polar(c, x, y, R, s, N, w) {
+    c.lineWidth = 1;
+    for (let i = 1; i <= 4; i++) { c.beginPath(); c.arc(x, y, R * i / 4, 0, TAU); c.stroke(); }
+    c.beginPath();
+    for (let i = 0; i < 12; i++) { c.moveTo(x, y); c.lineTo(x + R * Math.cos(i * TAU / 12), y + R * Math.sin(i * TAU / 12)); }
+    c.stroke();
+    c.lineWidth = w; c.beginPath();
+    for (let i = 0; i <= 360; i++) {
+      const a = i * TAU / 360, r = R * pattern(a, s, N);
+      c.lineTo(x + r * Math.sin(a), y - r * Math.cos(a));
+    }
+    c.stroke();
+  }
+
+  const scenes = {
+    // Waves leaving a dipole, strongest broadside and zero along its axis
+    dipole(t) {
+      const x = W * 0.78, y = H * 0.45, max = Math.max(W, H);
+      bx.lineWidth = 3; bx.beginPath(); bx.moveTo(x, y - 45); bx.lineTo(x, y - 5); bx.moveTo(x, y + 5); bx.lineTo(x, y + 45); bx.stroke();
+      const g = bx.globalAlpha; bx.lineWidth = 1.5;
+      for (let r = 40 + (t * 26) % 70; r < max; r += 70)
+        for (let i = 0; i < 72; i++) {
+          bx.globalAlpha = g * Math.abs(Math.cos((i + 0.5) * TAU / 72)) * (1 - r / max);
+          bx.beginPath(); bx.arc(x, y, r, i * TAU / 72, (i + 1.05) * TAU / 72); bx.stroke();
+        }
+    },
+    // Travelling plane wave: E field up and down, H field drawn at an angle
+    wave(t) {
+      const y = H * 0.5, A = Math.min(H * 0.2, 150), k = TAU / 320;
+      bx.lineWidth = 1; bx.beginPath(); bx.moveTo(0, y); bx.lineTo(W, y); bx.stroke();
+      for (const m of [0, 1]) {
+        bx.lineWidth = 2; bx.beginPath();
+        for (let x = 0; x <= W; x += 4) { const v = Math.sin(k * x - t * 1.1); bx.lineTo(x + m * v * A * 0.45, y - (m ? -0.3 : 1) * A * v); }
+        bx.stroke(); bx.lineWidth = 1; bx.beginPath();
+        for (let x = 0; x <= W; x += 20) { const v = Math.sin(k * x - t * 1.1); bx.moveTo(x, y); bx.lineTo(x + m * v * A * 0.45, y - (m ? -0.3 : 1) * A * v); }
+        bx.stroke();
+      }
+    },
+    // Beam steering of an eight-element array
+    beam(t) { polar(bx, W * 0.76, H * 0.52, Math.min(W * 0.4, H * 0.42), 0.8 * Math.sin(t * 0.35), 8, 2.5); },
+    // S11 with two resonances that shift slowly, and S21 below it
+    sparam(t) {
+      const x0 = W * 0.06, x1 = W * 0.94, y0 = H * 0.2, h = H * 0.6, d = 0.03 * Math.sin(t * 0.5);
+      bx.lineWidth = 1; bx.beginPath();
+      for (let i = 0; i <= 8; i++) { const x = x0 + (x1 - x0) * i / 8; bx.moveTo(x, y0); bx.lineTo(x, y0 + h); }
+      for (let i = 0; i <= 5; i++) { const y = y0 + h * i / 5; bx.moveTo(x0, y); bx.lineTo(x1, y); }
+      bx.stroke();
+      const dip = (f, c, w, a) => a / (1 + ((f - c) / w) ** 2);
+      const curve = q => { bx.lineWidth = 2.5; bx.beginPath(); for (let i = 0; i <= 300; i++) { const f = i / 300; bx.lineTo(x0 + (x1 - x0) * f, y0 + h * q(f)); } bx.stroke(); };
+      curve(f => 0.05 + dip(f, 0.32 + d, 0.035, 0.7) + dip(f, 0.72 - d, 0.045, 0.55));
+      bx.setLineDash([8, 7]); curve(f => 0.72 + 0.07 * Math.sin(9 * f + t * 0.3) + 0.05 * Math.sin(23 * f - t * 0.2)); bx.setLineDash([]);
+    },
+    // Smith chart with an impedance trace moving around the matched point
+    smith(t) {
+      const R = Math.min(W * 0.4, H * 0.4), x = W * 0.76, y = H * 0.5;
+      bx.save(); bx.beginPath(); bx.arc(x, y, R, 0, TAU); bx.stroke(); bx.clip(); bx.lineWidth = 1;
+      for (const r of [0.2, 0.5, 1, 2, 5]) { bx.beginPath(); bx.arc(x + R * r / (1 + r), y, R / (1 + r), 0, TAU); bx.stroke(); }
+      for (const q of [0.2, 0.5, 1, 2, 5]) for (const g of [1, -1]) { bx.beginPath(); bx.arc(x + R, y - g * R / q, R / q, 0, TAU); bx.stroke(); }
+      bx.beginPath(); bx.moveTo(x - R, y); bx.lineTo(x + R, y); bx.stroke(); bx.restore();
+      const pt = a => { const m = 0.42 + 0.3 * Math.sin(a * 0.5); return [x + R * m * Math.cos(-a), y + R * m * Math.sin(-a)]; };
+      bx.lineWidth = 2.5; bx.beginPath();
+      for (let a = t * 0.5 - 4.5; a <= t * 0.5; a += 0.05) bx.lineTo(...pt(a));
+      bx.stroke(); const e = pt(t * 0.5); bx.beginPath(); bx.arc(e[0], e[1], 5, 0, TAU); bx.fill();
+    }
+  };
+  const plan = { hero: 'dipole', about: 'dipole', skills: 'smith', experience: 'wave', education: 'wave', research: 'beam', projects: 'sparam', publications: 'beam', gallery: 'dipole', contact: 'smith' };
+  const parts = Object.keys(plan).map(id => document.getElementById(id));
+  let now = 'dipole', fade = 1, last = 0;
+
+  function draw(t) {
+    let id = 'hero';
+    for (const p of parts) if (p.getBoundingClientRect().top < H * 0.55) id = p.id;
+    if (plan[id] !== now) { fade -= 0.06; if (fade <= 0) { fade = 0; now = plan[id]; } }
+    else if (fade < 1) fade = Math.min(1, fade + 0.04);
+    if (still) { now = plan[id]; fade = 1; }
+    bx.clearRect(0, 0, W, H);
+    bx.strokeStyle = bx.fillStyle = '#0f6fa8';
+    bx.globalAlpha = fade * (W < 700 ? 0.10 : 0.16);
+    scenes[now](t);
+    if (parts[0].getBoundingClientRect().bottom > 0) {
+      hx.clearRect(0, 0, HS, HS); hx.strokeStyle = '#7cc4ee'; hx.globalAlpha = 0.3;
+      polar(hx, HS / 2, HS / 2, HS * 0.466, 0.6 * Math.sin(t * 0.45), 4, 2.5);
+    }
+  }
+  function loop(ms) {
+    requestAnimationFrame(loop);
+    if (ms - last < 33) return;
+    last = ms; draw(ms / 1000);
+  }
+  size();
+  addEventListener('resize', () => { size(); if (still) draw(0); });
+  if (still) { draw(0); addEventListener('scroll', () => draw(0), { passive: true }); }
+  else requestAnimationFrame(loop);
+})();
+
 /* ---- GALLERY FILTER ---- */
 const cvMenu = document.querySelector('.cv-menu');
 document.addEventListener('click', e => {
