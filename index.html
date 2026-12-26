@@ -574,6 +574,8 @@
       line-height: 1.7;
     }
 
+    .hero-open { font-size: 0.95rem; font-weight: 600; color: var(--heading); margin: 0 0 18px; }
+
     /* ===== PROJECTS ===== */
     .project-list { display: flex; flex-direction: column; gap: 20px; }
     .project-card {
@@ -1001,6 +1003,7 @@
           Dr. Jawad<br><span class="highlight">Ahmad Khan</span>
         </h1>
         <p class="hero-title">RF &amp; Antenna Engineer</p>
+        <p class="hero-open">Open to postdoc and industry R&amp;D roles in RF, antennas and radar</p>
         <p class="hero-desc">
           I work on RF and microwave systems, from antennas and arrays to sensing
           and radar. My work covers mmWave MIMO and beam-steering arrays for 5G/6G,
@@ -1390,42 +1393,28 @@
 
     <div class="project-list" style="margin-top:40px;">
       <div class="project-card fade-up">
-        <div class="project-visual"><div class="project-number">96.66%</div><div class="project-unit">classification accuracy</div></div>
+        <div class="project-visual photo"><img src="project-hybrid-mimo.jpg" alt="Fabricated four-element MIMO antenna and metasurface next to a ruler" /></div>
         <div class="project-body">
-          <div class="project-title">FMCW radar for human and metal target classification</div>
-          <p class="project-text">A battery-powered S-band radar built from discrete components with Vivaldi antennas. It separates three cases: person, metal, and person with metal.</p>
+          <div class="project-title">Four-element MIMO antenna with metallic vias and a metasurface</div>
+          <p class="project-text">The elements are only about 1 mm apart. Vias block the surface current between them, and a metasurface placed 3.5 mm above the antenna reduces the near-field coupling.</p>
           <ul class="project-facts">
-            <li>2.3–2.6 GHz, 117 measurement scenarios</li>
-            <li>199 features, five classifiers compared, Random Forest gave the best result</li>
-            <li>100% recall for the classes with a person</li>
+            <li>Dual-band, 27 and 28 GHz</li>
+            <li>Coupling below −30 dB in both bands</li>
+            <li>Measured gain 6.52 dBi at 27 GHz and 6.74 dBi at 28 GHz</li>
           </ul>
-          <a class="project-link" href="https://doi.org/10.1109/JSEN.2026.3688037" target="_blank">IEEE Sensors Journal, 2026 ↗</a>
+          <a class="project-link" href="https://doi.org/10.1109/LAWP.2025.3555397" target="_blank">IEEE AWPL, 2025 ↗</a>
         </div>
       </div>
 
       <div class="project-card fade-up">
-        <div class="project-visual"><div class="project-number">25–40 GHz</div><div class="project-unit">measured bandwidth</div></div>
+        <div class="project-visual photo"><img src="project-six-element-mimo.jpg" alt="Six-element MIMO antenna in the anechoic chamber" /></div>
         <div class="project-body">
-          <div class="project-title">Four-port Vivaldi MIMO antenna for V2X</div>
-          <p class="project-text">Four Vivaldi elements in a cross layout, each covering a different side of the vehicle. The layout gives the isolation, so no decoupling structure is needed.</p>
-          <ul class="project-facts">
-            <li>Measured isolation above 25 dB</li>
-            <li>Simulated gain 5.1–6.6 dBi, size 40 × 40 mm</li>
-            <li>Simulated on the roof, hood and trunk of a 3D car model</li>
-          </ul>
-          <a class="project-link" href="https://doi.org/10.1016/j.aeue.2026.156761" target="_blank">AEU, 2026 ↗</a>
-        </div>
-      </div>
-
-      <div class="project-card fade-up">
-        <div class="project-visual"><div class="project-number">33 dB</div><div class="project-unit">mutual coupling reduction</div></div>
-        <div class="project-body">
-          <div class="project-title">Six-element dual-band mmWave MIMO antenna</div>
-          <p class="project-text">A wearable MIMO antenna that uses a defected ground structure and a frequency-selective surface to reduce coupling between the elements.</p>
+          <div class="project-title">Six-element dual-band MIMO antenna</div>
+          <p class="project-text">A hexagonal MIMO antenna for off-body links. Slots in the ground plane (DGS) and a frequency-selective surface (FSS) between the elements reduce the coupling.</p>
           <ul class="project-facts">
             <li>23.63–32.90 GHz and 36.68–40 GHz</li>
-            <li>Realized gain 9.19 dBi at 28 GHz and 8.77 dBi at 38 GHz</li>
-            <li>ECC below 0.04, with SAR and link margin analysis</li>
+            <li>Isolation above 33 dB</li>
+            <li>Gain 9.12 dBi at 26 GHz and 8.77 dBi at 38 GHz</li>
           </ul>
           <a class="project-link" href="https://doi.org/10.1109/ACCESS.2025.3562632" target="_blank">IEEE Access, 2025 ↗</a>
         </div>
@@ -1442,6 +1431,48 @@
             <li>Simulated SAR 0.397 W/kg at 28 GHz (1 g tissue, 17 dBm input)</li>
           </ul>
           <a class="project-link" href="https://doi.org/10.1109/ACCESS.2024.3401865" target="_blank">IEEE Access, 2024 ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-visual photo"><img src="project-smartwatch.jpg" alt="28 GHz antenna held on a smartwatch during measurement" /></div>
+        <div class="project-body">
+          <div class="project-title">28 GHz smartwatch antenna</div>
+          <p class="project-text">A small ring-shaped antenna designed to sit inside a smartwatch and link it to sensors on the body.</p>
+          <ul class="project-facts">
+            <li>Simulated with the watch case, screen, strap and wrist tissue</li>
+            <li>Measured in free space, in an open case and on the hand</li>
+            <li>Stays matched at 28 GHz in all of these cases</li>
+          </ul>
+          <a class="project-link" href="https://doi.org/10.1109/APMC60911.2024.10867711" target="_blank">IEEE APMC, 2024 ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-visual photo"><img src="project-button.jpg" alt="28 GHz button antenna on a shirt" /></div>
+        <div class="project-body">
+          <div class="project-title">28 GHz button antenna</div>
+          <p class="project-text">An antenna shaped like a clothing button, so it can be worn on a shirt or sleeve for off-body links.</p>
+          <ul class="project-facts">
+            <li>14 mm diameter, on RO4003C</li>
+            <li>Measured as a shirt button and on the arm</li>
+            <li>Matched at 28 GHz in both positions</li>
+          </ul>
+          <a class="project-link" href="https://doi.org/10.23919/USNC-URSINRSM66067.2025.10907047" target="_blank">USNC-URSI NRSM, 2025 ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-visual"><div class="project-number">25–40 GHz</div><div class="project-unit">measured bandwidth</div></div>
+        <div class="project-body">
+          <div class="project-title">Four-port Vivaldi MIMO antenna for V2X</div>
+          <p class="project-text">Four Vivaldi elements in a cross layout, each covering a different side of the vehicle. The layout gives the isolation, so no decoupling structure is needed.</p>
+          <ul class="project-facts">
+            <li>Measured isolation above 25 dB</li>
+            <li>Simulated gain 5.1–6.6 dBi, size 40 × 40 mm</li>
+            <li>Simulated on the roof, hood and trunk of a 3D car model</li>
+          </ul>
+          <a class="project-link" href="https://doi.org/10.1016/j.aeue.2026.156761" target="_blank">AEU, 2026 ↗</a>
         </div>
       </div>
     </div>
