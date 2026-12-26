@@ -1024,13 +1024,42 @@
     .avatar-inner { border: 4px solid var(--sky); }
     .divider { background: var(--accent); }
     .stats-grid { margin-top: 48px; }
-    .stat-card:only-child { grid-column: 1 / -1; justify-self: center; min-width: 260px; }
+    .stat-card .stat-number { font-size: 1.5rem; }
+    .step { display: block; width: 120px; height: 64px; max-width: 100%; margin: 0 auto 14px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+    .step .thin { stroke: #b9cfe0; stroke-width: 1; }
+    .step .draw { stroke-dasharray: 1; animation: stepDraw 6s ease-in-out infinite both; }
+    .step .d2 { animation-delay: 0.6s; }
+    .step .dim { stroke: var(--accent); }
+    .step .solid { fill: var(--accent); stroke: none; }
+    .step .field { stroke-width: 1.8; transform-origin: 60px 32px; opacity: 0; animation: stepField 3.6s ease-out infinite; }
+    .step .f2 { animation-delay: 1.2s; }
+    .step .f3 { animation-delay: 2.4s; }
+    .step .board { fill: #e3ece6; stroke: #a9bdb0; stroke-width: 1; }
+    .step .copper { fill: #c47a45; stroke: none; }
+    .step .etch { transform-origin: 14px 0; animation: stepEtch 6s linear infinite; }
+    .step .tool { stroke-width: 1.5; animation: stepTool 6s linear infinite; }
+    .step .screen { fill: var(--navy); stroke: none; }
+    .step .grid { stroke: rgba(255,255,255,0.16); stroke-width: 1; }
+    .step .trace { stroke: var(--sky); stroke-dasharray: 1; animation: stepTrace 6s linear infinite; }
+    .step .mark { fill: #ffd166; stroke: none; animation: stepMark 6s linear infinite; }
+    @keyframes stepDraw { 0% { stroke-dashoffset: 1; } 45%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+    @keyframes stepField { 0% { transform: scale(0.9); opacity: 0.9; } 100% { transform: scale(2.9); opacity: 0; } }
+    @keyframes stepEtch { 0% { transform: scaleX(0); opacity: 1; } 50%, 100% { transform: scaleX(1); } }
+    @keyframes stepTool { 0% { transform: translateX(14px); opacity: 1; } 50% { transform: translateX(108px); opacity: 1; } 54%, 100% { transform: translateX(108px); opacity: 0; } }
+    @keyframes stepTrace { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+    @keyframes stepMark { 0%, 55% { opacity: 0; } 60%, 100% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .step * { animation: none !important; }
+      .step .field { opacity: 0.5; }
+      .step .f2 { transform: scale(1.7); }
+      .step .f3 { transform: scale(2.4); }
+      .step .tool { display: none; }
+    }
     .gallery-overlay-title, .gallery-caption-bar, .lightbox-caption, .lightbox-close { color: #fff; }
     .gallery-overlay-cat { color: var(--sky); }
     @media (max-width: 960px) {
       .nav-links { background: var(--navy); border-bottom-color: rgba(255,255,255,0.2); }
     }
-    @media (max-width: 480px) { .stat-number { font-size: 1.6rem; } }
     @media (max-width: 900px) {
       #hero { padding-top: 100px; padding-bottom: 60px; }
       .hero-inner { gap: 44px; }
@@ -1112,8 +1141,24 @@
 <div class="container">
   <div class="stats-grid fade-up">
     <div class="stat-card">
-      <div class="stat-number">8+</div>
-      <div class="stat-label">Years in Research</div>
+      <svg class="step step-design" viewBox="0 0 120 64" aria-hidden="true"><rect class="thin" x="14" y="6" width="92" height="52" rx="3"/><path class="draw" pathLength="1" d="M26 18h26v20h-10v8h-6v-8h-10z"/><path class="draw d2" pathLength="1" d="M68 18h26v20h-10v8h-6v-8h-10z"/><path class="thin dim" d="M39 13h42M39 10v6M81 10v6"/></svg>
+      <div class="stat-number">Design</div>
+      <div class="stat-label">Antennas and Arrays</div>
+    </div>
+    <div class="stat-card">
+      <svg class="step step-sim" viewBox="0 0 120 64" aria-hidden="true"><path class="thin" d="M20 8v48"/><path class="thin" d="M30 8v48"/><path class="thin" d="M40 8v48"/><path class="thin" d="M50 8v48"/><path class="thin" d="M60 8v48"/><path class="thin" d="M70 8v48"/><path class="thin" d="M80 8v48"/><path class="thin" d="M90 8v48"/><path class="thin" d="M100 8v48"/><path class="thin" d="M20 8h80"/><path class="thin" d="M20 16h80"/><path class="thin" d="M20 24h80"/><path class="thin" d="M20 32h80"/><path class="thin" d="M20 40h80"/><path class="thin" d="M20 48h80"/><path class="thin" d="M20 56h80"/><rect class="solid" x="47" y="24" width="26" height="16"/><ellipse class="field f1" cx="60" cy="32" rx="14" ry="9"/><ellipse class="field f2" cx="60" cy="32" rx="14" ry="9"/><ellipse class="field f3" cx="60" cy="32" rx="14" ry="9"/></svg>
+      <div class="stat-number">Simulate</div>
+      <div class="stat-label">CST, HFSS and ADS</div>
+    </div>
+    <div class="stat-card">
+      <svg class="step step-build" viewBox="0 0 120 64" aria-hidden="true"><defs><clipPath id="etch"><rect class="etch" x="14" y="4" width="94" height="56"/></clipPath></defs><rect class="board" x="16" y="6" width="88" height="52" rx="3"/><g clip-path="url(#etch)"><path class="copper" d="M28 16h26v20h-10v22h-6v-22h-10z"/><path class="copper" d="M66 16h26v20h-10v22h-6v-22h-10z"/></g><path class="tool" d="M0 2v60"/></svg>
+      <div class="stat-number">Build</div>
+      <div class="stat-label">Prototypes</div>
+    </div>
+    <div class="stat-card">
+      <svg class="step step-meas" viewBox="0 0 120 64" aria-hidden="true"><rect class="screen" x="14" y="4" width="92" height="56" rx="4"/><path class="grid" d="M20 18h80M20 32h80M20 46h80M40 8v48M60 8v48M80 8v48"/><path class="trace" pathLength="1" d="M20 13.3 L21 13.4 L22 13.5 L23 13.6 L24 13.7 L25 13.9 L26 14.0 L27 14.2 L28 14.4 L29 14.7 L30 15.0 L31 15.3 L32 15.7 L33 16.2 L34 16.8 L35 17.5 L36 18.4 L37 19.5 L38 20.8 L39 22.6 L40 24.7 L41 27.5 L42 30.8 L43 34.6 L44 38.4 L45 41.4 L46 42.6 L47 41.5 L48 38.5 L49 34.8 L50 31.0 L51 27.8 L52 25.1 L53 23.0 L54 21.4 L55 20.1 L56 19.1 L57 18.3 L58 17.7 L59 17.3 L60 16.9 L61 16.7 L62 16.5 L63 16.4 L64 16.3 L65 16.4 L66 16.5 L67 16.6 L68 16.9 L69 17.2 L70 17.6 L71 18.2 L72 18.9 L73 19.8 L74 20.8 L75 22.2 L76 23.8 L77 25.7 L78 27.9 L79 30.3 L80 32.4 L81 34.0 L82 34.6 L83 33.9 L84 32.3 L85 30.1 L86 27.7 L87 25.4 L88 23.4 L89 21.7 L90 20.3 L91 19.1 L92 18.2 L93 17.4 L94 16.7 L95 16.2 L96 15.7 L97 15.3 L98 15.0 L99 14.7 L100 14.5"/><circle class="mark" cx="46" cy="42.6" r="2.6"/></svg>
+      <div class="stat-number">Measure</div>
+      <div class="stat-label">VNA and Anechoic Chamber</div>
     </div>
   </div>
 </div>
