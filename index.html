@@ -4,6 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dr. Jawad Ahmad Khan — RF & Antenna Engineer</title>
+  <meta name="description" content="RF and antenna engineer. mmWave MIMO and beam-steering arrays, microwave sensors, and machine learning for antenna design and radar." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dr. Jawad Ahmad Khan — RF &amp; Antenna Engineer" />
+  <meta property="og:description" content="RF and antenna engineer. mmWave MIMO and beam-steering arrays, microwave sensors, and machine learning for antenna design and radar." />
+  <meta property="og:url" content="https://dr-jawad-ahmad.github.io/aboutme/" />
+  <meta property="og:image" content="https://dr-jawad-ahmad.github.io/aboutme/jawad-profile.jpg" />
+  <meta name="twitter:card" content="summary" />
   <style>
     /* ===== RESET & BASE ===== */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -89,6 +96,18 @@
       transition: color 0.2s;
     }
     .nav-links a:hover { color: var(--accent); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--heading);
+      font-size: 1.2rem;
+      line-height: 1;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
 
     /* ===== HERO ===== */
     #hero {
@@ -555,6 +574,41 @@
       line-height: 1.7;
     }
 
+    /* ===== PROJECTS ===== */
+    .project-list { display: flex; flex-direction: column; gap: 20px; }
+    .project-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .project-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      text-align: center;
+      background: rgba(0,212,255,0.06);
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .project-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .project-number { font-size: 2rem; font-weight: 800; color: var(--accent); line-height: 1.2; }
+    .project-unit { font-size: 0.8rem; color: var(--muted); padding: 4px 16px 0; }
+    .project-body { padding: 24px; }
+    .project-title { font-size: 1.05rem; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
+    .project-text { font-size: 0.875rem; line-height: 1.6; color: var(--text); margin-bottom: 12px; }
+    .project-facts { list-style: none; padding: 0; margin: 0 0 14px; font-size: 0.82rem; color: var(--muted); line-height: 1.7; }
+    .project-link { font-size: 0.82rem; color: var(--accent3); text-decoration: none; }
+    @media (max-width: 700px) {
+      .project-card { grid-template-columns: 1fr; }
+      .project-visual { min-height: 150px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .project-visual.photo { min-height: 260px; }
+    }
+
     /* ===== PUBLICATIONS ===== */
     .pub-list {
       display: flex;
@@ -890,10 +944,26 @@
       .hero-desc { max-width: 100%; }
       .hero-cta { justify-content: center; }
     }
+    @media (max-width: 960px) {
+      .nav-toggle { display: block; }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%; left: 0; right: 0;
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+        padding: 8px 24px 16px;
+        background: rgba(5, 11, 24, 0.98);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 0; font-size: 1rem; }
+    }
     @media (max-width: 600px) {
       .skills-grid { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: 1fr 1fr; }
-      .nav-links { display: none; }
+      
     }
   </style>
 </head>
@@ -906,12 +976,14 @@
 <nav>
   <div class="container">
     <a class="nav-logo" href="#hero">Dr.<span> Jawad</span></a>
-    <ul class="nav-links">
+    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+    <ul class="nav-links" id="navLinks">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -937,7 +1009,8 @@
         </p>
         <div class="hero-cta">
           <a href="#contact" class="btn btn-primary">Get in Touch ↗</a>
-          <a href="#research" class="btn btn-outline">View Research</a>
+          <a href="#projects" class="btn btn-outline">View Projects</a>
+          <a href="CV_Jawad_Ahmad.pdf" target="_blank" class="btn btn-outline">Download CV</a>
         </div>
       </div>
 
@@ -1188,6 +1261,15 @@
         </div>
       </div>
     </div>
+
+    <h3 class="fade-up" style="color:var(--heading);font-size:1.4rem;font-weight:700;margin:56px 0 20px;">Service and Memberships</h3>
+    <div class="tl-card fade-up">
+      <ul class="tl-points" style="margin-top:0;">
+        <li>Reviewer for IEEE and Elsevier journals, and for the PIERS and IEEE AP-S conferences (2023 – Present)</li>
+        <li>Member, IEEE (since 2023) and IEEE Antennas and Propagation Society (since 2025)</li>
+        <li>Registered Engineer, Pakistan Engineering Council (since 2017)</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1242,7 +1324,7 @@
       <div class="section-label">Research Focus</div>
       <div class="divider"></div>
       <h2 class="section-title">Key Research <span>Areas</span></h2>
-      <p class="section-sub">Bridging the gap between electromagnetic theory and real-world biomedical and IoT applications.</p>
+      <p class="section-sub">Bridging the gap between electromagnetic theory and real-world wireless, sensing and radar systems.</p>
     </div>
 
     <div class="research-grid fade-up">
@@ -1280,6 +1362,87 @@
         <div class="research-num">06</div>
         <div class="research-title">IoT RF Systems</div>
         <div class="research-desc">Antenna solutions for Internet-of-Things deployments requiring compact form factors, multi-band operation, and integration with emerging 5G/6G millimeter-wave infrastructure.</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-num">07</div>
+        <div class="research-title">Microwave Sensing</div>
+        <div class="research-desc">Resonator-based sensors (CSRR and metasurface) that detect a material from the shift in resonant frequency, from microwave to THz.</div>
+      </div>
+
+      <div class="research-card">
+        <div class="research-num">08</div>
+        <div class="research-title">FMCW Radar &amp; Machine Learning</div>
+        <div class="research-desc">S-band FMCW radar with Vivaldi antennas, feature extraction from the radar signal, and classification of human and metal targets.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Selected Work</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+    </div>
+
+    <div class="project-list" style="margin-top:40px;">
+      <div class="project-card fade-up">
+        <div class="project-visual"><div class="project-number">96.66%</div><div class="project-unit">classification accuracy</div></div>
+        <div class="project-body">
+          <div class="project-title">FMCW radar for human and metal target classification</div>
+          <p class="project-text">A battery-powered S-band radar built from discrete components with Vivaldi antennas. It separates three cases: person, metal, and person with metal.</p>
+          <ul class="project-facts">
+            <li>2.3–2.6 GHz, 117 measurement scenarios</li>
+            <li>199 features, five classifiers compared, Random Forest gave the best result</li>
+            <li>100% recall for the classes with a person</li>
+          </ul>
+          <a class="project-link" href="https://doi.org/10.1109/JSEN.2026.3688037" target="_blank">IEEE Sensors Journal, 2026 ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-visual"><div class="project-number">25–40 GHz</div><div class="project-unit">measured bandwidth</div></div>
+        <div class="project-body">
+          <div class="project-title">Four-port Vivaldi MIMO antenna for V2X</div>
+          <p class="project-text">Four Vivaldi elements in a cross layout, each covering a different side of the vehicle. The layout gives the isolation, so no decoupling structure is needed.</p>
+          <ul class="project-facts">
+            <li>Measured isolation above 25 dB</li>
+            <li>Simulated gain 5.1–6.6 dBi, size 40 × 40 mm</li>
+            <li>Simulated on the roof, hood and trunk of a 3D car model</li>
+          </ul>
+          <a class="project-link" href="https://doi.org/10.1016/j.aeue.2026.156761" target="_blank">AEU, 2026 ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-visual"><div class="project-number">33 dB</div><div class="project-unit">mutual coupling reduction</div></div>
+        <div class="project-body">
+          <div class="project-title">Six-element dual-band mmWave MIMO antenna</div>
+          <p class="project-text">A wearable MIMO antenna that uses a defected ground structure and a frequency-selective surface to reduce coupling between the elements.</p>
+          <ul class="project-facts">
+            <li>23.63–32.90 GHz and 36.68–40 GHz</li>
+            <li>Realized gain 9.19 dBi at 28 GHz and 8.77 dBi at 38 GHz</li>
+            <li>ECC below 0.04, with SAR and link margin analysis</li>
+          </ul>
+          <a class="project-link" href="https://doi.org/10.1109/ACCESS.2025.3562632" target="_blank">IEEE Access, 2025 ↗</a>
+        </div>
+      </div>
+
+      <div class="project-card fade-up">
+        <div class="project-visual photo"><img src="project-wearable-mimo.jpg" alt="Fabricated four-port Vivaldi MIMO antenna connected to a network analyzer" /></div>
+        <div class="project-body">
+          <div class="project-title">Four-port wearable Vivaldi MIMO antenna</div>
+          <p class="project-text">A 16 × 20 mm antenna on RT5880, fabricated and measured in free space, under bending, on the chest, arm and leg, and on a meat phantom.</p>
+          <ul class="project-facts">
+            <li>Measured bandwidth 10.94 GHz in free space, 9.49 GHz on the arm</li>
+            <li>Measured isolation better than 20 dB</li>
+            <li>Simulated SAR 0.397 W/kg at 28 GHz (1 g tissue, 17 dBm input)</li>
+          </ul>
+          <a class="project-link" href="https://doi.org/10.1109/ACCESS.2024.3401865" target="_blank">IEEE Access, 2024 ↗</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1660,10 +1823,10 @@
       </div>
 
       <div class="gallery-item" data-cat="prototype" onclick="openLightbox(this)">
-        <img src="IMG_6554.JPG" alt="Compact dual-port MIMO antenna prototype" />
-        <div class="gallery-caption-bar">Dual-port MIMO antenna prototype with SMA connectors</div>
+        <img src="IMG_6554.JPG" alt="Four-port Vivaldi MIMO antenna prototype" />
+        <div class="gallery-caption-bar">Four-port wearable Vivaldi MIMO antenna prototype</div>
         <div class="gallery-overlay">
-          <div class="gallery-overlay-title">Dual-Port MIMO Antenna Prototype</div>
+          <div class="gallery-overlay-title">Four-Port Vivaldi MIMO Antenna Prototype</div>
           <div class="gallery-overlay-cat">Prototype</div>
         </div>
       </div>
@@ -1716,9 +1879,9 @@
 
       <div class="gallery-item" data-cat="measurement" onclick="openLightbox(this)">
         <img src="IMG_8402.JPG" alt="Antenna on biological tissue phantom in anechoic chamber" />
-        <div class="gallery-caption-bar">Biological tissue phantom test for implantable antenna characterization</div>
+        <div class="gallery-caption-bar">Wearable MIMO antenna on a meat phantom in the anechoic chamber</div>
         <div class="gallery-overlay">
-          <div class="gallery-overlay-title">Tissue Phantom — Implantable Antenna Test</div>
+          <div class="gallery-overlay-title">Wearable MIMO Antenna on Meat Phantom</div>
           <div class="gallery-overlay-cat">Measurement</div>
         </div>
       </div>
@@ -1766,15 +1929,6 @@
         <div class="gallery-overlay">
           <div class="gallery-overlay-title">IEEE APMC 2024 — Conference Badge</div>
           <div class="gallery-overlay-cat">Conference</div>
-        </div>
-      </div>
-
-      <div class="gallery-item" data-cat="conference" onclick="openLightbox(this)">
-        <img src="b1050838-3762-470b-bf33-d697fd960eb7.jpg" alt="Poster session presenting mmWave MIMO antenna research" />
-        <div class="gallery-caption-bar">Poster session — Compact mmWave MIMO antenna for 5G applications</div>
-        <div class="gallery-overlay">
-          <div class="gallery-overlay-title">Poster Session — mmWave MIMO Antenna for 5G</div>
-          <div class="gallery-overlay-cat">Poster</div>
         </div>
       </div>
 
@@ -1862,7 +2016,7 @@
           </div>
         </a>
 
-        <a href="https://scholar.google.com" target="_blank" class="contact-item">
+        <a href="https://scholar.google.com/citations?user=Y-fWdyAAAAAJ&hl=en" target="_blank" class="contact-item">
           <div class="contact-icon scholar">📚</div>
           <div class="contact-detail">
             <strong>Google Scholar</strong>
@@ -1997,6 +2151,15 @@ function animate() {
 animate();
 
 /* ---- GALLERY FILTER ---- */
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('navLinks');
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  navToggle.setAttribute('aria-expanded', open);
+}
+navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('open')));
+navLinks.addEventListener('click', e => { if (e.target.tagName === 'A') setMenu(false); });
+
 function filterGallery(cat, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
