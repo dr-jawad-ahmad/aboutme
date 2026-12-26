@@ -493,6 +493,15 @@
       color: var(--muted);
     }
 
+    .tl-points {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+    .tl-points li { margin-bottom: 6px; }
+
     /* ===== RESEARCH ===== */
     .research-grid {
       display: grid;
@@ -900,6 +909,7 @@
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#research">Research</a></li>
       <li><a href="#publications">Publications</a></li>
@@ -1118,6 +1128,67 @@
   </div>
 </section>
 
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Professional Background</div>
+      <div class="divider"></div>
+      <h2 class="section-title">Work <span>Experience</span></h2>
+    </div>
+
+    <div class="timeline" style="margin-top:40px;">
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">July 2025 – Present</div>
+          <div class="tl-degree">Postdoctoral Researcher, Electrical and Computer Engineering</div>
+          <div class="tl-institution">Nazarbayev University</div>
+          <div class="tl-location">📍 Astana, Kazakhstan</div>
+          <ul class="tl-points">
+            <li>Design, fabrication and measurement of mmWave antennas and arrays, from full-wave simulation (CST, HFSS) to prototype characterization in a 5G anechoic chamber</li>
+            <li>Designed a miniaturized (5 mm) self-duplexing dual-band implantable antenna for the gastrointestinal tract, with in-tissue simulation, SAR analysis, RLC equivalent-circuit modeling and measured S-parameters</li>
+            <li>Developed resonator-based microwave sensors, including a CSRR sensor for microplastic detection in water</li>
+            <li>Modeled a THz metasurface biosensor to distinguish healthy skin from basal cell carcinoma tissue, using a double-Debye dispersive dielectric model</li>
+            <li>Integrated machine learning into antenna design and FMCW radar target classification</li>
+            <li>Co-supervised 4 MSc and 6 BSc thesis students (4 co-authored publications) and contributed to national grant proposals (MSHE)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">June 2022 – April 2025</div>
+          <div class="tl-degree">Research Assistant</div>
+          <div class="tl-institution">Nazarbayev University</div>
+          <div class="tl-location">📍 Astana, Kazakhstan</div>
+          <ul class="tl-points">
+            <li>R&amp;D on mmWave MIMO antennas for medical WBAN and IoMT applications, focusing on mutual coupling reduction and efficient radiation near the human body</li>
+            <li>Designed metasurface-based and flexible wearable antennas (button, smartwatch and Vivaldi antennas), including a mmWave reflectometry technique for skin cancer detection</li>
+            <li>Fabricated and tested antennas using a Keysight VNA and an R&amp;S ATS1800C 5G anechoic chamber</li>
+            <li>Collaborated with international partners (Spain, India, China) on antenna design and measurement for medical applications</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-item fade-up">
+        <div class="tl-dot"></div>
+        <div class="tl-card">
+          <div class="tl-year">September 2021 – April 2022</div>
+          <div class="tl-degree">Graduate Teaching Assistant</div>
+          <div class="tl-institution">Nazarbayev University</div>
+          <div class="tl-location">📍 Astana, Kazakhstan</div>
+          <ul class="tl-points">
+            <li>Conducted lab sessions and tutorials for circuit analysis, digital logic design and FPGA implementation</li>
+            <li>Trained students on simulation tools and RF measurement equipment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ EDUCATION ============ -->
 <section id="education">
   <div class="container">
@@ -1225,12 +1296,12 @@
     <div class="pub-list fade-up">
 
       <div class="pub-card">
-        <div class="pub-journal">AEU<br>Int. J.<br><span style="font-size:0.62rem;opacity:0.7;">2027</span></div>
+        <div class="pub-journal">AEU<br>Int. J.<br><span style="font-size:0.62rem;opacity:0.7;">2026</span></div>
         <div class="pub-info">
           <div class="pub-title">Design and Characterization Analysis of a Four-Port Vivaldi MIMO Antenna for 25–40 GHz mmWave V2X Communication Scenarios</div>
           <div class="pub-meta">
             A. Yerkinbekuly, <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi ·
-            AEU - International Journal of Electronics and Communications, Vol. 220, Art. 156761, Feb. 2027 ·
+            AEU - International Journal of Electronics and Communications, Vol. 220, Art. 156761, 2026 (Feb. 2027 issue) ·
             <a href="https://doi.org/10.1016/j.aeue.2026.156761" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
           </div>
         </div>
@@ -1256,54 +1327,6 @@
             A. Karimov, <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi ·
             IEEE Sensors Journal, Vol. 26, No. 11, pp. 17657–17671, Jun. 2026 ·
             <a href="https://doi.org/10.1109/JSEN.2026.3688037" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-journal">IEEE<br>Access<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
-        <div class="pub-info">
-          <div class="pub-title">Reduced Inter-Element Interference mmWave MIMO Antenna and Its Application in WBAN</div>
-          <div class="pub-meta">
-            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi ·
-            IEEE Access, Vol. 13, pp. 70947–70963, Apr. 2025 ·
-            <a href="https://doi.org/10.1109/ACCESS.2025.3562632" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-journal">IEEE<br>AWPL<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
-        <div class="pub-info">
-          <div class="pub-title">A Hybrid Technique for Mutual Coupling Reduction in a Compact Dual-Band Millimeter-Wave MIMO Antenna</div>
-          <div class="pub-meta">
-            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi, F. Falcone ·
-            IEEE Antennas &amp; Wireless Propagation Letters, Vol. 24, No. 7, pp. 2054–2058, 2025 ·
-            <a href="https://doi.org/10.1109/LAWP.2025.3555397" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-journal">Scientific<br>Reports<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
-        <div class="pub-info">
-          <div class="pub-title">A Highly Efficient Triple Band Metasurface Enabled Absorber for 5G/6G Applications</div>
-          <div class="pub-meta">
-            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong> et al. ·
-            Scientific Reports (Nature Publishing Group), Aug. 2025 ·
-            <a href="https://doi.org/10.1038/s41598-025-12790-1" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="pub-card">
-        <div class="pub-journal">IEEE<br>Access<br><span style="font-size:0.62rem;opacity:0.7;">2024</span></div>
-        <div class="pub-info">
-          <div class="pub-title">Design and Analysis of a Low Profile Millimeter-Wave Band Vivaldi MIMO Antenna for Wearable WBAN Applications</div>
-          <div class="pub-meta">
-            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi, A. Bakytbekov, F. Falcone ·
-            IEEE Access, Vol. 12, pp. 70420–70433, May 2024 ·
-            <a href="https://doi.org/10.1109/ACCESS.2024.3401865" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
           </div>
         </div>
       </div>
@@ -1340,6 +1363,54 @@
             F. Younis, A. H. Jabire, <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, et al. ·
             Wireless Personal Communications, Vol. 146, No. 2, pp. 763–788, Feb. 2026 ·
             <a href="https://doi.org/10.1007/s11277-025-11902-4" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">Scientific<br>Reports<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
+        <div class="pub-info">
+          <div class="pub-title">A Highly Efficient Triple Band Metasurface Enabled Absorber for 5G/6G Millimeter Wave Applications</div>
+          <div class="pub-meta">
+            F. Younis, O. Khan, <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, et al. ·
+            Scientific Reports (Nature Publishing Group), Aug. 2025 ·
+            <a href="https://doi.org/10.1038/s41598-025-12790-1" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">IEEE<br>AWPL<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
+        <div class="pub-info">
+          <div class="pub-title">A Hybrid Technique for Mutual Coupling Reduction in a Compact Dual-Band Millimeter-Wave MIMO Antenna</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi, F. Falcone ·
+            IEEE Antennas &amp; Wireless Propagation Letters, Vol. 24, No. 7, pp. 2054–2058, 2025 ·
+            <a href="https://doi.org/10.1109/LAWP.2025.3555397" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">IEEE<br>Access<br><span style="font-size:0.62rem;opacity:0.7;">2025</span></div>
+        <div class="pub-info">
+          <div class="pub-title">Reduced Inter-Element Interference mmWave MIMO Antenna and Its Application in WBAN</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi ·
+            IEEE Access, Vol. 13, pp. 70947–70963, Apr. 2025 ·
+            <a href="https://doi.org/10.1109/ACCESS.2025.3562632" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pub-card">
+        <div class="pub-journal">IEEE<br>Access<br><span style="font-size:0.62rem;opacity:0.7;">2024</span></div>
+        <div class="pub-info">
+          <div class="pub-title">Design and Analysis of a Low Profile Millimeter-Wave Band Vivaldi MIMO Antenna for Wearable WBAN Applications</div>
+          <div class="pub-meta">
+            <strong style="color:var(--accent);font-weight:700;">J. Ahmad</strong>, M. Hashmi, A. Bakytbekov, F. Falcone ·
+            IEEE Access, Vol. 12, pp. 70420–70433, May 2024 ·
+            <a href="https://doi.org/10.1109/ACCESS.2024.3401865" target="_blank" style="color:var(--accent3);text-decoration:none;">DOI ↗</a>
           </div>
         </div>
       </div>
